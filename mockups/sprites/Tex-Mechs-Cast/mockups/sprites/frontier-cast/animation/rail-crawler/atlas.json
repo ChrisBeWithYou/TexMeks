@@ -1,0 +1,80 @@
+{
+  "unit": "rail-crawler",
+  "frame": [
+    160,
+    128
+  ],
+  "anchor": [
+    80,
+    124
+  ],
+  "columns": 6,
+  "rows": 4,
+  "sourceFacing": "right",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 2250,
+      "loop": true
+    },
+    "hit": {
+      "frames": [
+        4,
+        5
+      ],
+      "durationMs": 395,
+      "loop": false
+    },
+    "attack": {
+      "name": "Pile driver",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "impactFrame": 3,
+      "durationMs": 1340,
+      "loop": false
+    },
+    "knockdown": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "durationMs": 1090,
+      "loop": false
+    },
+    "ready": {
+      "frames": [
+        16,
+        17
+      ],
+      "durationMs": 1050,
+      "loop": true
+    },
+    "alternate": {
+      "name": "Cross stomp",
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "impactFrame": 3,
+      "durationMs": 1480,
+      "loop": false
+    }
+  }
+}

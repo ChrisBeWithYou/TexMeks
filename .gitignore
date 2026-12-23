@@ -1,0 +1,14 @@
+mockups/shots/
+
+# third-party reference pictures: never commit
+mockups/colt-gun-reference-*.png
+# zips of folders that are already unpacked
+*.zip
+# rejected animated set and its previews (also holds a real-brand folder name)
+mockups/sprites/Tex-Mechs-Sprites/animation/
+mockups/sprites/Tex-Mechs-Sprites/frames.json
+mockups/sprites/Tex-Mechs-Sprites/Preview.html
+mockups/sprites/Tex-Mechs-Sprites/README.md
+mockups/sprites/Tex-Mechs-Sprites/units/jawn-deer-6400.png
+mockups/sprites/Tex-Mechs-Viewer.html
+mockups/sprites/Tex-Mechs-Motion.mp4

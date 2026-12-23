@@ -1,0 +1,186 @@
+{
+  "unit": "colt-mercer",
+  "frame": [
+    40,
+    40
+  ],
+  "anchor": [
+    20,
+    38
+  ],
+  "rows": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "actions": {
+    "walk": {
+      "file": "walk.png",
+      "name": "Walk",
+      "columns": 6,
+      "loop": true,
+      "durationMs": 760,
+      "rows": [
+        "S",
+        "SE",
+        "E",
+        "NE",
+        "N",
+        "NW",
+        "W",
+        "SW"
+      ],
+      "landingFrames": [
+        0,
+        3
+      ]
+    },
+    "stand": {
+      "file": "stand.png",
+      "name": "Stand",
+      "columns": 1,
+      "loop": true,
+      "durationMs": 1000,
+      "rows": [
+        "S",
+        "SE",
+        "E",
+        "NE",
+        "N",
+        "NW",
+        "W",
+        "SW"
+      ]
+    },
+    "idle": {
+      "file": "idle.png",
+      "name": "Battle idle",
+      "columns": 4,
+      "loop": true,
+      "durationMs": 1380,
+      "rows": [
+        "SE",
+        "E",
+        "NE",
+        "NW",
+        "W",
+        "SW"
+      ]
+    },
+    "guard": {
+      "file": "guard.png",
+      "name": "Guard",
+      "columns": 2,
+      "loop": false,
+      "durationMs": 410,
+      "rows": [
+        "E",
+        "W"
+      ]
+    },
+    "attack1": {
+      "file": "attack1.png",
+      "name": "Quick Draw",
+      "columns": 6,
+      "loop": false,
+      "durationMs": 540,
+      "rows": [
+        "SE",
+        "E",
+        "NE",
+        "NW",
+        "W",
+        "SW"
+      ],
+      "impactFrame": 3
+    },
+    "attack2": {
+      "file": "attack2.png",
+      "name": "Ricochet",
+      "columns": 6,
+      "loop": false,
+      "durationMs": 760,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "impactFrame": 3
+    },
+    "attack3": {
+      "file": "attack3.png",
+      "name": "Six-Shooter",
+      "columns": 6,
+      "loop": false,
+      "durationMs": 850,
+      "rows": [
+        "E",
+        "W"
+      ],
+      "impactFrame": 3
+    },
+    "hit": {
+      "file": "hit.png",
+      "name": "Hit",
+      "columns": 2,
+      "loop": false,
+      "durationMs": 255,
+      "rows": [
+        "SE",
+        "E",
+        "NE",
+        "NW",
+        "W",
+        "SW"
+      ]
+    },
+    "stagger": {
+      "file": "stagger.png",
+      "name": "Stagger",
+      "columns": 5,
+      "loop": false,
+      "durationMs": 490,
+      "rows": [
+        "E",
+        "W"
+      ]
+    },
+    "knockdown": {
+      "file": "knockdown.png",
+      "name": "Knockdown",
+      "columns": 4,
+      "loop": false,
+      "durationMs": 780,
+      "rows": [
+        "E",
+        "W"
+      ]
+    },
+    "victory": {
+      "file": "victory.png",
+      "name": "Victory",
+      "columns": 3,
+      "loop": false,
+      "durationMs": 960,
+      "rows": [
+        "E",
+        "W"
+      ]
+    },
+    "board": {
+      "file": "board.png",
+      "name": "Board Longhorn",
+      "columns": 3,
+      "loop": false,
+      "durationMs": 620,
+      "rows": [
+        "E",
+        "W"
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "unit": "dust-devil",
+  "frame": [
+    40,
+    40
+  ],
+  "anchor": [
+    20,
+    38
+  ],
+  "columns": 6,
+  "rows": 4,
+  "sourceFacing": "right",
+  "actions": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "durationMs": 1440,
+      "loop": true
+    },
+    "hit": {
+      "frames": [
+        4,
+        5
+      ],
+      "durationMs": 290,
+      "loop": false
+    },
+    "attack": {
+      "name": "Six-gun",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "impactFrame": 3,
+      "durationMs": 690,
+      "loop": false
+    },
+    "knockdown": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "durationMs": 730,
+      "loop": false
+    },
+    "ready": {
+      "frames": [
+        16,
+        17
+      ],
+      "durationMs": 1050,
+      "loop": true
+    },
+    "alternate": {
+      "name": "Fire bottle",
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "impactFrame": 3,
+      "durationMs": 950,
+      "loop": false
+    }
+  }
+}

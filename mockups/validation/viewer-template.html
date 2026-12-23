@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sheet motion viewer (validation only)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+body{margin:0;padding:16px 20px 40px;background:#1d1a17;color:#e8dfd0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+h1{font-size:18px;margin:0 0 2px}p.sub{margin:0 0 14px;color:#a99f8e}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.bar b{min-width:84px;color:#c9b98f;font-weight:600}
+button{background:#33302b;color:#e8dfd0;border:1px solid #57514a;border-radius:4px;padding:5px 10px;font:inherit;cursor:pointer}
+button:hover{background:#403c36}button[aria-pressed=true]{background:#b8862f;border-color:#e0b25a;color:#1b1406}
+button:disabled{opacity:.3;cursor:default}
+label{display:inline-flex;gap:5px;align-items:center;margin-right:10px}
+.views{display:flex;flex-wrap:wrap;gap:20px;margin-top:14px}
+.view{background:#262320;border:1px solid #3d3832;border-radius:6px;padding:10px}
+.view h2{font-size:14px;margin:0 0 2px}.view .path{font-size:11px;color:#8d8475;margin-bottom:6px;word-break:break-all;max-width:520px}
+canvas{image-rendering:pixelated;display:block}
+canvas.stage{background:#8a7458}canvas.strip{margin-top:8px;background:#5c5448;max-width:100%}
+.notes{color:#ffb38a;font-size:12px;margin:6px 0 0;padding-left:18px;max-width:520px}.ok{color:#9fd69f;font-size:12px;margin-top:6px}
+#read{font:13px ui-monospace,Consolas,monospace;color:#d8cfbf;margin:8px 0}
+table{border-collapse:collapse;margin-top:18px;font-size:12px}td,th{border:1px solid #3d3832;padding:3px 8px;text-align:left}th{color:#c9b98f}
+kbd{background:#33302b;border:1px solid #57514a;border-radius:3px;padding:0 4px;font:12px ui-monospace,Consolas,monospace}
+</style></head><body>
+<h1>Sheet motion viewer</h1>
+<p class="sub">Validation only. Plays each action from its sheet with the atlas timing, the same way the battle picks frames. Not part of the game page.</p>
+<div class="bar"><b>Action</b><span id="acts" class="bar"></span></div>
+<div class="bar"><b>Direction</b><span id="dirs" class="bar"></span></div>
+<div class="bar"><b>Playback</b>
+ <button id="play"></button><button id="prev">&#9664; Frame</button><button id="next">Frame &#9654;</button>
+ <span id="speeds" class="bar"></span>
+ <button id="seq">Loop idle &rarr; action &rarr; idle</button>
+ <label><input type="checkbox" id="oRepeat"> Repeat one-shot actions (1 s pause on the last frame)</label></div>
+<div class="bar"><b>Overlays</b>
+ <label><input type="checkbox" id="oGround" checked> Ground line and pivot</label>
+ <label><input type="checkbox" id="oHead" checked> 4 px headroom line</label>
+ <label><input type="checkbox" id="oMuzzle" checked> Muzzle point on the shot frame</label>
+ <label><input type="checkbox" id="oCell"> Cell edge</label>
+ <label><input type="checkbox" id="oOnion"> Ghost of previous frame</label>
+ <label>Zoom <select id="zoom"><option>4</option><option selected>6</option><option>8</option></select></label></div>
+<div id="read"></div>
+<div class="views" id="views"></div>
+<p class="sub" style="margin-top:14px">Keys: <kbd>Space</kbd> play or pause, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> step a frame, <kbd>&uarr;</kbd> <kbd>&darr;</kbd> change action.</p>
+<table id="tbl"></table>
+<script>
+const SETS = /*DATA*/;
+// Muzzle points the battle uses, in pixels from the feet (x right, y up), keyed action/direction.
+const MUZZLE = { 'attack1/E': [26, 30], 'attack1/NE': [23, 41], 'attack1/SE': [21, 26], 'attack2/E': [25, 43], 'attack3/E': [20, 26] };
+const BATTLE = { idle: ['SE', 'E', 'NE'], guard: ['E'], attack1: ['SE', 'E', 'NE'], attack2: ['E'], attack3: ['E'], hit: ['SE', 'E', 'NE'], stagger: ['E'], knockdown: ['E'], victory: ['E'], board: ['E'] };
+const ALLDIR = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+const REPEAT_HOLD = 1000; // only when "Repeat one-shot actions" is ticked: pause on the last frame before starting again
+const $ = s => document.querySelector(s);
+const S = { key: 'idle', dir: 'E', t: 0, play: true, speed: 1, seq: null, repeat: false };
+const base = SETS[0].atlas, keys = Object.keys(base.actions);
+if (!base.actions[S.key]) S.key = keys[0];
+
+// The battle's rule: frame = floor(elapsed * columns / duration), clamped to the last frame.
+const frameAt = (a, ms) => Math.min(a.columns - 1, Math.floor(ms * a.columns / a.durationMs));
+// A one-shot action has ended once its duration has passed. It then stays on its last frame.
+const ended = () => { const a = base.actions[S.key]; return !S.seq && !a.loop && !S.repeat && S.t >= a.durationMs; };
+// The only place playback time moves. The animation loop and the self-test both call this.
+function advance(dt) {
+  if (!S.play) return;
+  if (S.seq) { S.seq.t += dt * S.speed; return; }
+  const a = base.actions[S.key]; S.t += dt * S.speed;
+  if (a.loop) S.t %= a.durationMs;
+  else if (S.repeat) S.t %= a.durationMs + REPEAT_HOLD;
+  else if (S.t > a.durationMs) S.t = a.durationMs; // hold: time stops at the end, frame stays on the last one
+}
+
+for (const s of SETS) {
+  s.img = {};
+  for (const [k, p] of Object.entries(s.png)) { const im = new Image(); im.onload = draw; im.src = p.src; s.img[k] = im; }
+  const el = document.createElement('div'); el.className = 'view';
+  const h = document.createElement('h2'); h.textContent = s.label;
+  const p = document.createElement('div'); p.className = 'path'; p.textContent = s.folder;
+  s.stage = document.createElement('canvas'); s.stage.className = 'stage';
+  s.strip = document.createElement('canvas'); s.strip.className = 'strip';
+  s.msg = document.createElement('div'); s.msg.className = 'path';
+  el.append(h, p, s.stage, s.msg, s.strip);
+  if (s.notes.length) { const ul = document.createElement('ul'); ul.className = 'notes'; for (const n of s.notes) { const li = document.createElement('li'); li.textContent = n; ul.append(li); } el.append(ul); }
+  else { const ok = document.createElement('div'); ok.className = 'ok'; ok.textContent = 'All sheets present and the sizes match the atlas.'; el.append(ok); }
+  $('#views').append(el);
+}
+
+function button(parent, label, fn) { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; $(parent).append(b); return b; }
+const actBtn = keys.map(k => [k, button('#acts', base.actions[k].name || k, () => pick(k))]);
+const dirBtn = ALLDIR.map(d => [d, button('#dirs', d, () => { S.dir = d; S.seq = null; S.t = 0; refresh(); })]);
+const spdBtn = [1, .5, .25].map(v => [v, button('#speeds', v === 1 ? 'Full speed' : v === .5 ? 'Half' : 'Quarter', () => { S.speed = v; refresh(); })]);
+function pick(k) { S.key = k; S.seq = null; S.t = 0; const r = base.actions[k].rows; if (!r.includes(S.dir)) S.dir = S.dir.includes('W') ? 'W' : 'E'; refresh(); }
+function refresh() {
+  const a = base.actions[S.key];
+  for (const [k, b] of actBtn) b.setAttribute('aria-pressed', k === S.key);
+  for (const [d, b] of dirBtn) { b.disabled = !a.rows.includes(d); b.setAttribute('aria-pressed', d === S.dir); }
+  for (const [v, b] of spdBtn) b.setAttribute('aria-pressed', v === S.speed);
+  draw();
+}
+$('#play').onclick = () => { if (ended()) { S.t = 0; S.play = true; } else S.play = !S.play; refresh(); };
+function step(n) { const a = base.actions[S.key]; S.seq = null; S.play = false; const f = (frameAt(a, Math.min(S.t, a.durationMs - 1)) + n + a.columns) % a.columns; S.t = (f + .01) * a.durationMs / a.columns; refresh(); }
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+$('#seq').onclick = () => { S.seq = { t: 0 }; S.play = true; refresh(); };
+for (const id of ['oGround', 'oHead', 'oMuzzle', 'oCell', 'oOnion', 'zoom']) $('#' + id).onchange = draw;
+$('#oRepeat').onchange = e => { S.repeat = e.target.checked; if (!S.repeat && !S.seq) S.t = Math.min(S.t, base.actions[S.key].durationMs); draw(); };
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
+  else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); pick(keys[(keys.indexOf(S.key) + (e.key === 'ArrowUp' ? -1 : 1) + keys.length) % keys.length]); }
+});
+
+// What to show now: [action key, frame, elapsed ms in that action]
+function current() {
+  if (S.seq) {
+    const idle = base.actions.idle || base.actions[S.key], act = base.actions[S.key];
+    const d = r => r.includes(S.dir) ? S.dir : 'E';
+    let t = S.seq.t; const lead = 900, tail = 900;
+    if (t < lead) return ['idle', frameAt(idle, t % idle.durationMs), t];
+    t -= lead; if (t < act.durationMs) return [S.key, frameAt(act, t), t];
+    t -= act.durationMs; if (t < tail) return ['idle', frameAt(idle, t % idle.durationMs), t];
+    S.seq.t = 0; return ['idle', 0, 0];
+  }
+  const a = base.actions[S.key]; return [S.key, frameAt(a, S.t), Math.min(S.t, a.durationMs)];
+}
+
+function cel(g, s, key, dir, f, x, y, z, alpha) {
+  const a = s.atlas.actions[key], im = s.img[key]; if (!a || !im || !im.complete || !im.naturalWidth) return false;
+  let r = a.rows.indexOf(dir); if (r < 0) r = a.rows.indexOf('E'); if (r < 0) return false;
+  const [fw, fh] = s.atlas.frame, [ax, ay] = s.atlas.anchor;
+  g.globalAlpha = alpha; g.drawImage(im, f * fw, r * fh, fw, fh, x - ax * z, y - ay * z, fw * z, fh * z); g.globalAlpha = 1; return true;
+}
+
+function draw() {
+  const z = +$('#zoom').value, [key, f, ms] = current(), a0 = base.actions[key];
+  for (const s of SETS) {
+    const a = s.atlas.actions[key] || a0, [fw, fh] = s.atlas.frame, [ax, ay] = s.atlas.anchor;
+    const W = fw + 32, H = fh + 16, c = s.stage; c.width = W * z; c.height = H * z; c.style.width = c.width + 'px';
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    const px = (16 + ax) * z, py = (8 + ay) * z; // where the pivot lands on the stage
+    if ($('#oCell').checked) { g.strokeStyle = '#0006'; g.strokeRect(16 * z + .5, 8 * z + .5, fw * z, fh * z); }
+    if ($('#oOnion').checked && a.columns > 1) cel(g, s, key, S.dir, (f + a.columns - 1) % a.columns, px, py, z, .3);
+    const ok = cel(g, s, key, S.dir, Math.min(f, a.columns - 1), px, py, z, 1);
+    if ($('#oGround').checked) { g.fillStyle = '#fff8'; g.fillRect(0, py, c.width, 1); g.fillStyle = '#ff3b3b'; g.fillRect(px - 1, py - 4 * z, 2, 8 * z); g.fillRect(px - 4 * z, py - 1, 8 * z, 2); }
+    if ($('#oHead').checked) { g.fillStyle = '#7fd4ff99'; g.fillRect(16 * z, (8 + 4) * z, fw * z, 1); }
+    const m = MUZZLE[key + '/' + S.dir];
+    if ($('#oMuzzle').checked && m && f === a.impactFrame) { const mx = px + m[0] * z, my = py - m[1] * z; g.strokeStyle = '#ffe45c'; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 2.5 * z, 0, 7); g.moveTo(mx - 4 * z, my); g.lineTo(mx + 4 * z, my); g.moveTo(mx, my - 4 * z); g.lineTo(mx, my + 4 * z); g.stroke(); }
+    s.msg.textContent = ok ? (s.png[key] ? s.png[key].file + ' \u00b7 ' + s.png[key].w + '\u00d7' + s.png[key].h : '') : 'No sheet or no row for this action and direction.';
+    // strip of the whole row at 2x with the current frame outlined
+    const t = s.strip, n = a.columns; t.width = n * fw * 2; t.height = fh * 2; const tg = t.getContext('2d'); tg.imageSmoothingEnabled = false;
+    for (let i = 0; i < n; i++) { cel(tg, s, key, S.dir, i, i * fw * 2 + ax * 2, ay * 2, 2, 1); if (i === a.impactFrame || (a.landingFrames || []).includes(i)) { tg.fillStyle = '#ffe45c'; tg.fillRect(i * fw * 2 + 4, 4, 8, 8); } }
+    tg.strokeStyle = '#ffe45c'; tg.lineWidth = 2; tg.strokeRect(Math.min(f, n - 1) * fw * 2 + 1, 1, fw * 2 - 2, fh * 2 - 2);
+  }
+  const per = a0.durationMs / a0.columns, used = (BATTLE[key] || []).includes(S.dir);
+  $('#read').textContent = `${a0.name || key} \u00b7 ${S.dir} \u00b7 frame ${f} of ${a0.columns} (0 to ${a0.columns - 1}) \u00b7 ${Math.round(ms)} / ${a0.durationMs} ms \u00b7 ${per.toFixed(1)} ms per frame \u00b7 ${S.seq ? 'idle, action, idle on a loop' : a0.loop ? 'loops' : S.repeat ? 'repeats after a 1 s pause' : ended() ? 'ENDED, holding the last frame' : 'plays once, then holds the last frame'}` +
+    (a0.impactFrame != null ? ` \u00b7 shot on frame ${a0.impactFrame}` : '') + (a0.landingFrames ? ` \u00b7 feet land on frames ${a0.landingFrames.join(' and ')}` : '') + ` \u00b7 ${used ? 'used in the battle' : 'replay viewer only'}`;
+  $('#play').textContent = ended() ? 'Replay' : S.play ? 'Pause' : 'Play';
+}
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(100, now - last); last = now;
+  if (S.play && !ended()) { advance(dt); draw(); }
+  requestAnimationFrame(tick);
+}
+
+// Reference table of what the atlas says
+(function () {
+  const t = $('#tbl'); const row = (cells, tag) => { const tr = document.createElement('tr'); for (const c of cells) { const td = document.createElement(tag); td.textContent = c; tr.append(td); } t.append(tr); };
+  row(['Action', 'File', 'Frames', 'Rows', 'Loop', 'Duration', 'Per frame', 'Marker', 'Battle uses'], 'th');
+  for (const k of keys) { const a = base.actions[k]; row([a.name || k, a.file, a.columns, a.rows.join(' '), a.loop ? 'yes' : 'no', a.durationMs + ' ms', (a.durationMs / a.columns).toFixed(1) + ' ms', a.impactFrame != null ? 'shot on ' + a.impactFrame : a.landingFrames ? 'feet land on ' + a.landingFrames.join(', ') : '', (BATTLE[k] || []).join(' ') || 'replay only'], 'td'); }
+})();
+
+// Self-test. Runs the same advance() and current() the animation loop uses, with 60-per-second steps for
+// several seconds per action, and checks what would be drawn. Also callable as __selftest() from the console.
+function selftest() {
+  const keep = { ...S }, out = []; let bad = 0;
+  const run = (ms, from = 0) => { S.t = from; S.play = true; S.seq = null; const seen = [[current()[1], 0]]; for (let t = 0; t < ms; t += 1000 / 60) { advance(1000 / 60); const f = current()[1]; if (f !== seen[seen.length - 1][0]) seen.push([f, Math.round(t)]); } return seen; };
+  const inOrder = (seen, n) => seen.every(([f], i) => f === i % n);
+  for (const k of keys) {
+    const a = base.actions[k]; S.key = k; S.speed = 1; let ok, note;
+    if (a.loop) { S.repeat = false; const seen = run(a.durationMs * 3 + 50); ok = inOrder(seen, a.columns) && (a.columns === 1 || seen.length >= a.columns * 3); note = 'loops in order x' + Math.floor(seen.length / a.columns); }
+    else {
+      S.repeat = false; const seen = run(a.durationMs + 5000);                       // five seconds past the end
+      const once = seen.length === a.columns && inOrder(seen, a.columns) && current()[1] === a.columns - 1 && ended() && S.t === a.durationMs;
+      const per = a.durationMs / a.columns, timed = seen.every(([f, t]) => Math.abs(t - f * per) <= 1000 / 60 + 1); // each frame starts when the atlas says
+      const mid = run(5000, (Math.min(3, a.columns - 1) + .01) * per);                 // resume from a paused middle frame
+      const resume = mid.every(([f], i) => f === Math.min(3, a.columns - 1) + i) && current()[1] === a.columns - 1 && ended();
+      S.repeat = true; const rp = run((a.durationMs + REPEAT_HOLD) * 2 + 50); const again = inOrder(rp, a.columns) && rp.length >= a.columns * 2 && rp[a.columns][1] >= a.durationMs + REPEAT_HOLD - 20;
+      S.repeat = false; ok = once && timed && resume && again;
+      note = `once ${once ? 'ok' : 'FAIL'}, frame times ${timed ? 'ok' : 'FAIL'}, held 5 s after end ${once ? 'ok' : 'FAIL'}, resume from middle ${resume ? 'ok' : 'FAIL'}, repeat option ${again ? 'ok' : 'FAIL'}`;
+    }
+    for (const s of SETS) { const p = s.png[k], sa = s.atlas.actions[k]; if (!p || !sa || p.w !== s.atlas.frame[0] * sa.columns || p.h !== s.atlas.frame[1] * sa.rows.length) { ok = false; note += ', sheet problem in ' + s.label; } }
+    if (!ok) bad++; out.push(k + ': ' + note); console.log('SELFTEST', k, note);
+  }
+  Object.assign(S, keep); refresh();
+  return (bad ? bad + ' PROBLEM(S)' : 'all ok') + ' | ' + out.join(' | ');
+}
+window.__selftest = selftest;
+
+// #action=attack1&dir=NE&ms=300 freezes on a moment; #selftest runs the self-test and logs it.
+(function () {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get('action') && base.actions[q.get('action')]) S.key = q.get('action');
+  if (q.get('dir')) S.dir = q.get('dir');
+  if (!base.actions[S.key].rows.includes(S.dir)) S.dir = 'E';
+  if (q.has('ms')) { S.t = +q.get('ms'); S.play = false; }
+  if (q.has('selftest')) console.log('SELFTEST result', selftest());
+})();
+refresh(); requestAnimationFrame(tick);
+</script></body></html>

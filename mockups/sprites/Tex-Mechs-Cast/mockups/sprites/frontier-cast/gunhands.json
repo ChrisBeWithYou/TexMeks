@@ -1,0 +1,20 @@
+{
+  "file": "gunhands.png",
+  "frame": [
+    48,
+    48
+  ],
+  "anchor": [
+    24,
+    43
+  ],
+  "columns": [
+    "colt-mercer",
+    "ruby-belle-callahan",
+    "gus-mcgraw",
+    "mateo-reyes",
+    "dust-devil",
+    "deacon",
+    "silas-crowe"
+  ]
+}

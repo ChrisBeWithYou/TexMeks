@@ -1,0 +1,1626 @@
+{
+  "sheets": {
+    "battle-props": {
+      "file": "battle-props.png",
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 6,
+      "rows": 4
+    },
+    "effects": {
+      "file": "effects.png",
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 6,
+      "rows": 4
+    },
+    "town-trail": {
+      "file": "town-trail.png",
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 6,
+      "rows": 4
+    },
+    "ranch-camp": {
+      "file": "ranch-camp.png",
+      "cell": [
+        64,
+        64
+      ],
+      "columns": 4,
+      "rows": 2
+    }
+  },
+  "sprites": {
+    "wood-full": {
+      "sheet": "battle-props",
+      "frame": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        13,
+        60,
+        49
+      ]
+    },
+    "wood-cracked": {
+      "sheet": "battle-props",
+      "frame": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        13,
+        60,
+        49
+      ]
+    },
+    "wood-wrecked": {
+      "sheet": "battle-props",
+      "frame": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        19,
+        60,
+        43
+      ]
+    },
+    "iron-full": {
+      "sheet": "battle-props",
+      "frame": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        19,
+        60,
+        43
+      ]
+    },
+    "iron-dented": {
+      "sheet": "battle-props",
+      "frame": [
+        256,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        20,
+        60,
+        42
+      ]
+    },
+    "iron-ruptured": {
+      "sheet": "battle-props",
+      "frame": [
+        320,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        18,
+        60,
+        44
+      ]
+    },
+    "dynamite": {
+      "sheet": "battle-props",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        8,
+        60,
+        54
+      ]
+    },
+    "powder-keg": {
+      "sheet": "battle-props",
+      "frame": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        10,
+        2,
+        43,
+        60
+      ]
+    },
+    "molotov": {
+      "sheet": "battle-props",
+      "frame": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        8,
+        2,
+        48,
+        60
+      ]
+    },
+    "rubble-small": {
+      "sheet": "battle-props",
+      "frame": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        33,
+        60,
+        29
+      ]
+    },
+    "rubble-large": {
+      "sheet": "battle-props",
+      "frame": [
+        256,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        23,
+        60,
+        39
+      ]
+    },
+    "emberstone": {
+      "sheet": "battle-props",
+      "frame": [
+        320,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        8,
+        60,
+        54
+      ]
+    },
+    "ore-cart": {
+      "sheet": "battle-props",
+      "frame": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        11,
+        60,
+        51
+      ]
+    },
+    "track": {
+      "sheet": "battle-props",
+      "frame": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        30,
+        60,
+        32
+      ]
+    },
+    "switch-off": {
+      "sheet": "battle-props",
+      "frame": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        8,
+        2,
+        47,
+        60
+      ]
+    },
+    "switch-on": {
+      "sheet": "battle-props",
+      "frame": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        24,
+        60,
+        38
+      ]
+    },
+    "water-trough": {
+      "sheet": "battle-props",
+      "frame": [
+        256,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        23,
+        60,
+        39
+      ]
+    },
+    "vent": {
+      "sheet": "battle-props",
+      "frame": [
+        320,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        5,
+        2,
+        54,
+        60
+      ]
+    },
+    "oil": {
+      "sheet": "battle-props",
+      "frame": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        37,
+        60,
+        25
+      ]
+    },
+    "mud": {
+      "sheet": "battle-props",
+      "frame": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        37,
+        60,
+        25
+      ]
+    },
+    "quicksand": {
+      "sheet": "battle-props",
+      "frame": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        35,
+        60,
+        27
+      ]
+    },
+    "water": {
+      "sheet": "battle-props",
+      "frame": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        37,
+        60,
+        25
+      ]
+    },
+    "scorched": {
+      "sheet": "battle-props",
+      "frame": [
+        256,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        37,
+        60,
+        25
+      ]
+    },
+    "steam": {
+      "sheet": "battle-props",
+      "frame": [
+        320,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        22,
+        60,
+        40
+      ]
+    },
+    "fire-1": {
+      "sheet": "effects",
+      "frame": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        5,
+        26,
+        54,
+        36
+      ]
+    },
+    "fire-2": {
+      "sheet": "effects",
+      "frame": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        5,
+        13,
+        54,
+        49
+      ]
+    },
+    "fire-3": {
+      "sheet": "effects",
+      "frame": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        4,
+        60,
+        58
+      ]
+    },
+    "fire-4": {
+      "sheet": "effects",
+      "frame": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        3,
+        11,
+        58,
+        51
+      ]
+    },
+    "fire-5": {
+      "sheet": "effects",
+      "frame": [
+        256,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        4,
+        20,
+        56,
+        42
+      ]
+    },
+    "fire-6": {
+      "sheet": "effects",
+      "frame": [
+        320,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        4,
+        25,
+        55,
+        37
+      ]
+    },
+    "explosion-1": {
+      "sheet": "effects",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        23,
+        23,
+        18,
+        17
+      ]
+    },
+    "explosion-2": {
+      "sheet": "effects",
+      "frame": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        14,
+        18,
+        36,
+        28
+      ]
+    },
+    "explosion-3": {
+      "sheet": "effects",
+      "frame": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        2,
+        6,
+        60,
+        52
+      ]
+    },
+    "explosion-4": {
+      "sheet": "effects",
+      "frame": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        4,
+        7,
+        55,
+        50
+      ]
+    },
+    "explosion-5": {
+      "sheet": "effects",
+      "frame": [
+        256,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        6,
+        7,
+        52,
+        50
+      ]
+    },
+    "explosion-6": {
+      "sheet": "effects",
+      "frame": [
+        320,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        12,
+        13,
+        40,
+        37
+      ]
+    },
+    "muzzle-flash-1": {
+      "sheet": "effects",
+      "frame": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        22,
+        27,
+        19,
+        9
+      ]
+    },
+    "muzzle-flash-2": {
+      "sheet": "effects",
+      "frame": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        12,
+        22,
+        39,
+        20
+      ]
+    },
+    "muzzle-flash-3": {
+      "sheet": "effects",
+      "frame": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        2,
+        12,
+        60,
+        40
+      ]
+    },
+    "spark-1": {
+      "sheet": "effects",
+      "frame": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        16,
+        15,
+        32,
+        33
+      ]
+    },
+    "spark-2": {
+      "sheet": "effects",
+      "frame": [
+        256,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        2,
+        7,
+        60,
+        50
+      ]
+    },
+    "spark-3": {
+      "sheet": "effects",
+      "frame": [
+        320,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        4,
+        8,
+        55,
+        47
+      ]
+    },
+    "dust-1": {
+      "sheet": "effects",
+      "frame": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        16,
+        44,
+        31,
+        18
+      ]
+    },
+    "dust-2": {
+      "sheet": "effects",
+      "frame": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        4,
+        31,
+        55,
+        31
+      ]
+    },
+    "dust-3": {
+      "sheet": "effects",
+      "frame": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        27,
+        60,
+        35
+      ]
+    },
+    "lasso-1": {
+      "sheet": "effects",
+      "frame": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        2,
+        9,
+        60,
+        46
+      ]
+    },
+    "lasso-2": {
+      "sheet": "effects",
+      "frame": [
+        256,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        2,
+        7,
+        59,
+        50
+      ]
+    },
+    "lasso-3": {
+      "sheet": "effects",
+      "frame": [
+        320,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "visible": [
+        2,
+        6,
+        59,
+        51
+      ]
+    },
+    "barrel": {
+      "sheet": "town-trail",
+      "frame": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        7,
+        2,
+        50,
+        60
+      ]
+    },
+    "crate-stack": {
+      "sheet": "town-trail",
+      "frame": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        7,
+        60,
+        55
+      ]
+    },
+    "hitching-post": {
+      "sheet": "town-trail",
+      "frame": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        27,
+        60,
+        35
+      ]
+    },
+    "lantern-post": {
+      "sheet": "town-trail",
+      "frame": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        9,
+        2,
+        45,
+        60
+      ]
+    },
+    "wagon-wheel": {
+      "sheet": "town-trail",
+      "frame": [
+        256,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        3,
+        2,
+        58,
+        60
+      ]
+    },
+    "hay-bale": {
+      "sheet": "town-trail",
+      "frame": [
+        320,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        15,
+        60,
+        47
+      ]
+    },
+    "saguaro": {
+      "sheet": "town-trail",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        9,
+        2,
+        45,
+        60
+      ]
+    },
+    "small-cactus": {
+      "sheet": "town-trail",
+      "frame": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        3,
+        60,
+        59
+      ]
+    },
+    "tumbleweed": {
+      "sheet": "town-trail",
+      "frame": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        9,
+        60,
+        53
+      ]
+    },
+    "dead-tree": {
+      "sheet": "town-trail",
+      "frame": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        9,
+        60,
+        53
+      ]
+    },
+    "boulder": {
+      "sheet": "town-trail",
+      "frame": [
+        256,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        21,
+        60,
+        41
+      ]
+    },
+    "longhorn-skull": {
+      "sheet": "town-trail",
+      "frame": [
+        320,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        16,
+        60,
+        46
+      ]
+    },
+    "mine-frame": {
+      "sheet": "town-trail",
+      "frame": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        12,
+        60,
+        50
+      ]
+    },
+    "hook-lantern": {
+      "sheet": "town-trail",
+      "frame": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        11,
+        2,
+        41,
+        60
+      ]
+    },
+    "pickaxe": {
+      "sheet": "town-trail",
+      "frame": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        8,
+        60,
+        54
+      ]
+    },
+    "poster-board": {
+      "sheet": "town-trail",
+      "frame": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        4,
+        2,
+        56,
+        60
+      ]
+    },
+    "covered-wagon": {
+      "sheet": "town-trail",
+      "frame": [
+        256,
+        128,
+        128,
+        64
+      ],
+      "pivot": [
+        64,
+        62
+      ],
+      "visible": [
+        8,
+        2,
+        112,
+        60
+      ]
+    },
+    "saloon-doors": {
+      "sheet": "town-trail",
+      "frame": [
+        0,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        3,
+        60,
+        59
+      ]
+    },
+    "well": {
+      "sheet": "town-trail",
+      "frame": [
+        64,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        2,
+        60,
+        60
+      ]
+    },
+    "windmill-base": {
+      "sheet": "town-trail",
+      "frame": [
+        128,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        7,
+        2,
+        50,
+        60
+      ]
+    },
+    "signpost": {
+      "sheet": "town-trail",
+      "frame": [
+        192,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        5,
+        2,
+        54,
+        60
+      ]
+    },
+    "campfire-out": {
+      "sheet": "town-trail",
+      "frame": [
+        256,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        29,
+        60,
+        33
+      ]
+    },
+    "campfire": {
+      "sheet": "town-trail",
+      "frame": [
+        320,
+        192,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        7,
+        60,
+        55
+      ]
+    },
+    "bedroll": {
+      "sheet": "ranch-camp",
+      "frame": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        25,
+        60,
+        37
+      ]
+    },
+    "bluebonnets": {
+      "sheet": "ranch-camp",
+      "frame": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        7,
+        60,
+        55
+      ]
+    },
+    "prickly-pear": {
+      "sheet": "ranch-camp",
+      "frame": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        4,
+        60,
+        58
+      ]
+    },
+    "buffalo-grass": {
+      "sheet": "ranch-camp",
+      "frame": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        4,
+        60,
+        58
+      ]
+    },
+    "ranch-fence": {
+      "sheet": "ranch-camp",
+      "frame": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        2,
+        18,
+        60,
+        44
+      ]
+    },
+    "windmill": {
+      "sheet": "ranch-camp",
+      "frame": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        10,
+        2,
+        43,
+        60
+      ]
+    },
+    "boiler": {
+      "sheet": "ranch-camp",
+      "frame": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        3,
+        2,
+        57,
+        60
+      ]
+    },
+    "lariat-post": {
+      "sheet": "ranch-camp",
+      "frame": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "visible": [
+        12,
+        2,
+        40,
+        60
+      ]
+    }
+  },
+  "animations": {
+    "fire": {
+      "frames": [
+        "fire-1",
+        "fire-2",
+        "fire-3",
+        "fire-4",
+        "fire-5",
+        "fire-6"
+      ],
+      "durationMs": 660,
+      "loop": true
+    },
+    "explosion": {
+      "frames": [
+        "explosion-1",
+        "explosion-2",
+        "explosion-3",
+        "explosion-4",
+        "explosion-5",
+        "explosion-6"
+      ],
+      "durationMs": 480,
+      "loop": false
+    },
+    "muzzle-flash": {
+      "frames": [
+        "muzzle-flash-1",
+        "muzzle-flash-2",
+        "muzzle-flash-3"
+      ],
+      "durationMs": 105,
+      "loop": false
+    },
+    "spark": {
+      "frames": [
+        "spark-1",
+        "spark-2",
+        "spark-3"
+      ],
+      "durationMs": 145,
+      "loop": false
+    },
+    "dust": {
+      "frames": [
+        "dust-1",
+        "dust-2",
+        "dust-3"
+      ],
+      "durationMs": 425,
+      "loop": false
+    },
+    "lasso": {
+      "frames": [
+        "lasso-1",
+        "lasso-2",
+        "lasso-3"
+      ],
+      "durationMs": 300,
+      "loop": true
+    }
+  },
+  "terrainStrips": {
+    "file": "terrain-strips.png",
+    "rows": [
+      [
+        "oil",
+        "mud",
+        "quicksand",
+        "water",
+        "scorched",
+        "steam"
+      ],
+      [
+        "track"
+      ]
+    ],
+    "cell": [
+      64,
+      64
+    ],
+    "repeat": "x"
+  }
+}

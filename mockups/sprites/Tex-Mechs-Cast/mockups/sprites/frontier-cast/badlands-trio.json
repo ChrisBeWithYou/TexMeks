@@ -1,0 +1,168 @@
+{
+  "file": "badlands-trio.png",
+  "frame": [
+    192,
+    176
+  ],
+  "anchor": [
+    96,
+    165
+  ],
+  "facing": "right",
+  "rows": [
+    "armordiller",
+    "rattlesnake",
+    "bluebullet"
+  ],
+  "columns": [
+    "ready",
+    "attack",
+    "guard"
+  ],
+  "sprites": {
+    "armordiller": {
+      "x": 0,
+      "y": 0,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        9,
+        40,
+        173,
+        125
+      ],
+      "unitAnchor": [
+        65,
+        93
+      ]
+    },
+    "armordiller-attack": {
+      "x": 192,
+      "y": 0,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        6,
+        23,
+        180,
+        142
+      ],
+      "unitAnchor": [
+        68,
+        107
+      ]
+    },
+    "armordiller-guard": {
+      "x": 384,
+      "y": 0,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        28,
+        34,
+        135,
+        131
+      ],
+      "unitAnchor": [
+        51,
+        98
+      ]
+    },
+    "rattlesnake": {
+      "x": 0,
+      "y": 176,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        23,
+        15,
+        145,
+        150
+      ],
+      "unitAnchor": [
+        55,
+        113
+      ]
+    },
+    "rattlesnake-attack": {
+      "x": 192,
+      "y": 176,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        11,
+        28,
+        170,
+        137
+      ],
+      "unitAnchor": [
+        64,
+        103
+      ]
+    },
+    "rattlesnake-guard": {
+      "x": 384,
+      "y": 176,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        23,
+        28,
+        145,
+        137
+      ],
+      "unitAnchor": [
+        55,
+        103
+      ]
+    },
+    "bluebullet": {
+      "x": 0,
+      "y": 352,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        24,
+        15,
+        144,
+        150
+      ],
+      "unitAnchor": [
+        54,
+        113
+      ]
+    },
+    "bluebullet-attack": {
+      "x": 192,
+      "y": 352,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        8,
+        19,
+        176,
+        146
+      ],
+      "unitAnchor": [
+        66,
+        110
+      ]
+    },
+    "bluebullet-guard": {
+      "x": 384,
+      "y": 352,
+      "w": 192,
+      "h": 176,
+      "trim": [
+        27,
+        37,
+        138,
+        128
+      ],
+      "unitAnchor": [
+        52,
+        96
+      ]
+    }
+  }
+}

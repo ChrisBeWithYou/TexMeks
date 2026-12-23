@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tex-Mechs: Mercy's Rest environment direction test</title>
+<style>
+:root{--bg:#15111a;--panel:#201a27;--line:#3a3044;--text:#efe8f2;--muted:#a99fb2;--brass:#ffd76a;--teal:#49bfae}
+@media (prefers-color-scheme:light){:root{--bg:#f4efe8;--panel:#fffaf2;--line:#d9cdbd;--text:#2a2030;--muted:#6c6074;--brass:#8a5a00;--teal:#1d7a6d}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:30px 0 8px}
+p{margin:0 0 10px;max-width:72ch}
+.lede{color:var(--muted);margin-bottom:16px}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{pointer-events:none}
+#fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#fff}
+.controls{display:grid;gap:8px;margin:14px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row b{min-width:8.5em;font-weight:600;color:var(--brass);font-size:14px}
+.row span{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{background:#23625d;border-color:var(--teal);color:#fff}
+#stat{color:var(--muted);font-size:14px;margin:6px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--brass)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:0 0 5px}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);image-rendering:pixelated}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mercy's Rest: 2.5D environment direction test</h1>
+    <p class="lede">A look test, not the game. The rail yard is rebuilt as a lit 3D set with depth, haze and real shadows; the approved 2D pixel characters stand in it unchanged and stay sharp. Nothing here is wired into the battle concept.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="stage" aria-label="Mercy's Rest at sunset as a 3D set: saloon, loading trestle, water tower and depot on a bluff, with the posse on the left half of the battlefield and outlaws on the right"></canvas>
+    <canvas id="hud" aria-hidden="true"></canvas>
+    <div id="fail" hidden>This test needs WebGL 2, which this browser or device has switched off.</div>
+  </div>
+
+  <div class="controls" aria-label="View options">
+    <div class="row"><b>Time of day</b><span id="c-tod"></span></div>
+    <div class="row"><b>Camera</b><span id="c-cam"></span></div>
+    <div class="row"><b>Grid</b><span id="c-grid"></span></div>
+    <div class="row"><b>Light and lens</b><span id="c-fx"></span></div>
+    <div class="row"><b>Show</b><span id="c-view"></span></div>
+    <p id="stat"></p>
+  </div>
+
+  <h2>What changed from the current background</h2>
+  <div class="cols">
+    <div class="card"><h3>The set is built, not painted</h3><ul>
+      <li>Saloon, trestle, water tower, depot, wagon, fences, rail line and cover are 3D shapes with surface texture.</li>
+      <li>The yard sits on a bluff. Past its edge are haze, two ranges of mesas and the sky.</li>
+      <li>Switch to <b>Unlit, geometry only</b> to see the set with every light and lens effect removed.</li>
+    </ul></div>
+    <div class="card"><h3>The light is worked out live</h3><ul>
+      <li>One low sun casts every shadow, including each character's. Change the time of day and they all move.</li>
+      <li>Windows and lamps throw warm light on the ground, the walls and anyone standing near.</li>
+      <li>Dust in the air, sun shafts, bloom on bright things, and a lens that keeps the battlefield sharp and softens what is near or far.</li>
+    </ul></div>
+    <div class="card"><h3>The characters are untouched</h3><ul>
+      <li>Same pixels as the approved sheets, drawn upright in the scene with hard pixel edges.</li>
+      <li>They take a tint from the light, a bright edge on the sun side and a shadow on the ground. Nothing is repainted.</li>
+      <li>The battlefield stays in focus and tile markers glow over the lighting, so the grid reads at any hour.</li>
+    </ul></div>
+  </div>
+
+  <h2>The current look, for comparison</h2>
+  <figure><img src="/*BEFORE*/" alt="The current Mercy's Rest battle screen with a flat pixel-art backdrop"><figcaption>The battle concept as it stands today: one painted pixel backdrop at 480 by 270, enlarged four times.</figcaption></figure>
+
+  <h2>What is a stand-in here</h2>
+  <div class="cols">
+    <div class="card"><h3>Would be replaced by real art</h3><ul>
+      <li>Every surface texture is generated in code. Wood, dirt, shingle and rock need painted textures.</li>
+      <li>Buildings are blocked in from simple shapes. A modeller would add trim, signage and wear.</li>
+      <li>Mesas and clouds are drawn by a formula.</li>
+    </ul></div>
+    <div class="card"><h3>Borrowed for the test</h3><ul>
+      <li>Colt uses his revision 4 idle. Everyone else is the single standing pose from the style check, so they do not move.</li>
+      <li>Enemies are the same poses mirrored to face left.</li>
+      <li>Longhorn is his existing pose at the size the battle concept already draws him.</li>
+      <li>The readouts are a sketch to judge legibility, not a UI design.</li>
+    </ul></div>
+  </div>
+</main>
+<script>window.ASSETS=/*ASSETS*/;</script>
+<script>
+/*SCENE*/
+</script>
+</body>
+</html>

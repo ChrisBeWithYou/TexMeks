@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tex-Mechs battle concept</title>
+<meta name="claude:search" content="Concept page for Tex-Mechs, a western tactical RPG set on an alternate Texas frontier with rare steam mechs. It has a playable pixel-art battle on a four by eight field where a posse of four shoves outlaws together, takes cover, sets terrain alight, spends Grit on Cowboy Arts and summons a mech for three turns, plus the story pitch, cast and open design questions. Dusk desert colours with a western display face.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one column, the playable showdown first, then the rules, the pitch, the cast and the open questions */
+:root{
+  color-scheme:dark;
+  --bg:#1c1320; --panel:#2a1b2b; --panel-2:#35222f; --line:#5c3b44;
+  --ink:#f6e7c8; --muted:#bda58e; --brass:#e6a83e; --rust:#d8572f; --teal:#49bfae; --danger:#ff6b55;
+  --display:"Rye","Rockwell","Georgia",serif; --body:"Barlow Semi Condensed","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(38px,7vw,64px);line-height:1;color:var(--brass)}
+h2{font-size:26px;color:var(--brass)}
+h3{font-size:18px}
+p{margin:0;max-width:66ch}
+header{display:flex;flex-direction:column;gap:10px}
+.sub3{font-family:var(--display);color:var(--rust);letter-spacing:.12em;font-size:15px}
+.tag{font-size:21px;color:var(--ink)}
+.sub{color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:500 15px var(--body);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:7px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--brass)}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+kbd{font:500 12px var(--body);background:#0006;border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-right:6px}
+.stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}
+#field{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;cursor:crosshair}
+.hud{position:absolute;inset:0;pointer-events:none;font-size:13px;line-height:1.2}
+.order{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap;max-width:56%}
+.order span{background:#170f18d9;border:1px solid var(--line);border-radius:3px;padding:2px 7px;color:var(--teal)}
+.order span.foe{color:#ff9d8a}
+.order span:first-child{border-color:var(--brass);background:#3a2410e6}
+.meter{position:absolute;right:8px;top:8px;width:min(250px,40%);background:#170f18d9;border:1px solid var(--line);border-radius:4px;padding:6px 8px;display:flex;flex-direction:column;gap:4px}
+.meter .top{display:flex;justify-content:space-between;gap:8px}
+.meter .track{position:relative;height:9px;background:#0008;border:1px solid #000;border-radius:2px;overflow:hidden}
+.meter .zone{position:absolute;top:0;bottom:0;left:40%;width:35%;background:#e6a83e55}
+.meter .hot{position:absolute;top:0;bottom:0;left:75%;right:0;background:#ff6b5540}
+.meter .fill{position:absolute;top:0;bottom:0;left:0;background:var(--teal)}
+.meter .fill.noon{background:var(--brass)}
+.meter .fill.over{background:var(--danger)}
+.meter small{color:var(--muted);font-size:12px}
+.menu{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:128px}
+.menu b,.menu p{flex:1 0 100%}
+.menu b{font-family:var(--display);font-weight:400;color:var(--brass);font-size:15px}
+.menu button{font-size:14px;text-align:left;padding:5px 9px;display:flex;gap:10px;align-items:baseline}
+.menu button i{font-style:normal;color:var(--muted);white-space:nowrap}
+.menu button.call{border-color:var(--teal)}
+.menu button.big{border-color:var(--brass)}
+.menu p{font-size:14px;color:var(--muted)}
+.menu[hidden]{display:flex;visibility:hidden}
+.party{position:absolute;right:8px;top:74px;display:flex;flex-direction:column;gap:3px;background:#170f18d9;border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-width:210px}
+.party div{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.party div.cur{color:var(--brass)}
+.party div.down{opacity:.4}
+.party em{font-style:normal;color:var(--muted)}
+.pop{position:absolute;transform:translate(-50%,-50%);color:#fff;font:600 15px var(--body);text-shadow:0 1px 0 #000,0 0 5px #000;white-space:nowrap;animation:rise .9s forwards}
+.pop.heal{color:#8dffb8}.pop.info{color:var(--brass)}.pop.bad{color:var(--danger)}
+.banner{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:400 clamp(22px,5vw,40px) var(--display);color:var(--brass);text-shadow:0 2px 0 #000,0 0 14px #000;white-space:nowrap}
+.banner[hidden]{display:none}
+@keyframes rise{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-26px}}
+#log{color:var(--ink);min-height:1.5em}
+.note{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card p{font-size:15.5px;color:var(--muted)}
+.cast .card{flex-direction:row;gap:12px;align-items:flex-start}
+.cast canvas{image-rendering:pixelated;flex:none;background:var(--panel-2);border-radius:4px}
+.cast .card>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.role{color:var(--teal);font-size:14px}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+li b{color:var(--ink);font-weight:600}
+li{color:var(--muted)}
+@media (max-width:560px){.hud{font-size:11px}.menu button{font-size:13px;padding:4px 6px}.party{display:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation-duration:1.4s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Tex-Mechs</h1>
+  <span class="sub3">BLOOD &bull; IRON &bull; STEAM</span>
+  <p class="tag">The West wasn't won. It was forged.</p>
+  <p class="sub">A battle mockup built from the design document. Colt, Ruby, Gus, Mateo, the Tinmen, the Longhorn and the Devourer use the team's painted look-test sprites. Everything else is placeholder pixel art drawn in code.</p>
+</header>
+
+<section aria-labelledby="h-play">
+  <h2 id="h-play">Play the showdown</h2>
+  <div class="row" id="enc">
+    <button type="button" data-enc="yard" aria-pressed="true">Rail yard shootout</button>
+    <button type="button" data-enc="worm" aria-pressed="false">Copper Ridge Devourer</button>
+    <button type="button" id="restart">Restart fight</button>
+  </div>
+  <div class="stage">
+    <canvas id="field" width="480" height="270" tabindex="0" aria-label="Battle field, four rows by eight columns: the posse on the left four columns, enemies on the right four"></canvas>
+    <div class="hud" id="hud">
+      <div class="order" id="order" aria-label="Turn order"></div>
+      <div class="meter"><div class="top"><span id="heatname">Nerve</span><span id="callout"></span></div>
+        <div class="track"><i class="zone"></i><i class="hot"></i><i class="fill" id="heat"></i></div>
+        <small id="heatnote"></small></div>
+      <div class="party" id="party"></div>
+      <div class="banner" id="banner" hidden></div>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden></div>
+  <p id="log" aria-live="polite">The fight plays itself until you click the field or pick a Cowboy Art.</p>
+  <p class="note">On your turn: click one of your own tiles to step there, pick a Cowboy Art, then click an enemy tile. Number keys pick arts. With the field focused, arrow keys move a cursor and Enter confirms. Red hatched tiles are where an enemy will hit on its next turn, and orange ones are an incoming molotov. A teal square beside a health bar means that fighter is in cover.</p>
+</section>
+
+<section aria-labelledby="h-rules">
+  <h2 id="h-rules">How a fight works</h2>
+  <div class="grid">
+    <article class="card"><h3>Two sides of the street</h3><p>The field is four rows by eight columns with no grid lines drawn. The posse of four holds the left four columns. You step around your side for free once a turn.</p></article>
+    <article class="card"><h3>Round them up</h3><p>Lassos and grapples pull, fists and dust devils shove. Push two enemies onto one tile and every hit on that tile strikes both, until they get a turn to step apart.</p></article>
+    <article class="card"><h3>Read the tell</h3><p>Every enemy marks the tiles it will hit on its next turn. Step out of the red, drop the enemy first, or stagger it so the attack never comes.</p></article>
+    <article class="card"><h3>Take cover</h3><p>Stand behind a barricade and aimed shots do half damage while you shoot as normal. Blasts and fire ignore cover. Wood breaks and burns, iron only breaks.</p></article>
+    <article class="card"><h3>Change the ground</h3><p>Both sides can. Molotovs and oil burn, powder kegs can be planted and set off, the ore cart clears the railed row, and the sandworm leaves rubble where it strikes.</p></article>
+    <article class="card"><h3>Cowboy Arts and Grit</h3><p>Each fighter has Grit points. A basic attack is free and Cowboy Arts cost Grit. Arts come in four kinds: Gunplay, Brawling, Frontier Tricks and Support.</p></article>
+    <article class="card"><h3>Work the timeline</h3><p>The turn order is always on screen. Hold your fire to act later, hurry an ally forward, or stagger an enemy. Two partners acting back to back unlock a combination attack.</p></article>
+    <article class="card"><h3>Summon the mech</h3><p>Each fighter has a Steam Gauge that fills as they fight. When it is full they can board their own mech. It stands three times a person's height, covers two by two tiles, has its own health and lasts three of their turns.</p></article>
+    <article class="card"><h3>Keep your nerve</h3><p>Arts raise a shared Nerve meter. The High Noon band gives stronger hits and cheaper arts, and past it the posse is Rattled. This meter is my addition and is not in the design document.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="h-story">
+  <h2 id="h-story">The pitch</h2>
+  <p>Colt Mercer ran with the Dust Devils until his childhood friend Silas Crowe shot him after a train robbery and left him in the Redrock Badlands. Ruby Belle Callahan found him and nursed him back at her saloon in Mercy's Rest. Now Colt is building a new posse to go after the old one.</p>
+  <p>Emberstone, a mineral that gives off huge energy with heat and water, put steam mechs on the frontier. They started as ranching and mining machines and became the weapons of lawmen, outlaws and the Blackwater Railroad Company. Horses are still how most people get around.</p>
+  <ul>
+    <li><b>Mix:</b> 70% western, 20% steampunk, 10% supernatural. No computers, holograms or spaceships.</li>
+    <li><b>Look:</b> mature 16-bit style pixel characters, five to six heads tall, in lit 3D scenery.</li>
+    <li><b>Posse:</b> seven permanent characters, four in a fight, each with their own mech, Cowboy Arts and limit break.</li>
+    <li><b>First playable slice:</b> the robbery, the betrayal, Mercy's Rest, the Copper Ridge mine and the sandworm.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-cast">
+  <h2 id="h-cast">Cast in this mockup</h2>
+  <div class="grid cast" id="cast"></div>
+</section>
+
+<section aria-labelledby="h-open">
+  <h2 id="h-open">Where the mockup differs from the document, and what is open</h2>
+  <ul>
+    <li><b>Nerve meter:</b> a shared meter with a sweet-spot band, added before the document existed. Keep it, or cut it and let Steam Gauges carry the pacing?</li>
+    <li><b>Large enemies:</b> the document says bigger units cover several tiles. Here only the posse's mech does. The Rail Crawler and the Devourer stand on one tile.</li>
+    <li><b>Limit breaks:</b> not built. Would they share the Steam Gauge with the mech or have their own meter?</li>
+    <li><b>Crossing the line:</b> the document lets some abilities cross or move the centre line. Nothing here does yet.</li>
+    <li><b>Status ailments and extra terrain:</b> only burning, oil, wood and iron cover, rubble and powder kegs are in. Mud, steam clouds, quicksand and flooding are not.</li>
+    <li><b>Art still missing:</b> Dust Devils, the Rail Crawler, Ironhorn Toads and the mechs for Ruby, Gus and Mateo are code-drawn stand-ins, smaller and plainer than the painted sprites. The painted sprites are single poses, so nothing animates yet.</li>
+    <li><b>Scope:</b> the document targets 35 to 45 hours, 60 to 80 enemies and 15 to 20 bosses. That is a large game for a small team, so the first playable slice is the thing to build and judge.</li>
+    <li><b>Name:</b> the title needs a trademark check before it goes on anything public.</li>
+  </ul>
+</section>
+
+</div>
+<script src="texart.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const cv = $('#field'), g = cv.getContext('2d'), W = 480, H = 270;
+const hud = $('#hud'), orderEl = $('#order'), menuEl = $('#menu'), partyEl = $('#party'), logEl = $('#log'), bannerEl = $('#banner');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- grid geometry: slanted tiles that are only drawn when something marks them ---------- */
+const COLS = 8, ROWS = 4, HALF = 4, RAIL = 1; // 4 rows by 8 columns: the posse on columns 0-3, enemies on 4-7
+const TW = 50, TH = 24, SK = 8, GX = 16, GY = 152, GAP = 10;
+const tileX = (c, r) => GX + c * TW + (c >= HALF ? GAP : 0) + (ROWS - 1 - r) * SK; // x of the tile's bottom-left corner
+const tileY = r => GY + r * TH;
+const feet = (c, r) => [tileX(c, r) + TW / 2 + SK / 2, tileY(r) + TH - 5];
+function tileAt(px, py) {
+  const r = Math.floor((py - GY) / TH); if (r < 0 || r >= ROWS) return null;
+  const fy = (py - GY) / TH - r; let lx = px - GX - (ROWS - 1 - r) * SK - (1 - fy) * SK;
+  if (lx >= HALF * TW) { lx -= GAP; if (lx < HALF * TW) return null; }
+  const c = Math.floor(lx / TW); return c < 0 || c >= COLS ? null : [c, r];
+}
+const key = (c, r) => c + ',' + r;
+
+/* ---------- placeholder pixel sprites, drawn from rectangles and given a dark outline ---------- */
+function mk(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w + 2; c.height = h + 2; const x = c.getContext('2d');
+  draw((a, b, ww, hh, col) => { x.fillStyle = col; x.fillRect(a + 1, b + 1, ww, hh); });
+  const d = x.getImageData(0, 0, c.width, c.height), s = d.data, o = new Uint8ClampedArray(s), cw = c.width, ch = c.height;
+  const A = (i, j) => i >= 0 && j >= 0 && i < cw && j < ch && s[(j * cw + i) * 4 + 3] > 0;
+  for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) if (!A(i, j) && (A(i - 1, j) || A(i + 1, j) || A(i, j - 1) || A(i, j + 1))) { const k = (j * cw + i) * 4; o[k] = 26; o[k + 1] = 15; o[k + 2] = 24; o[k + 3] = 255; }
+  d.data.set(o); x.putImageData(d, 0, 0);
+  const wht = document.createElement('canvas'); wht.width = cw; wht.height = ch; const y = wht.getContext('2d'); y.drawImage(c, 0, 0); y.globalCompositeOperation = 'source-atop'; y.fillStyle = '#fff'; y.fillRect(0, 0, cw, ch);
+  return { img: c, wht };
+}
+function cowpoke(o) {
+  return (R, f) => {
+    const b = f ? 1 : 0, hand = o.metal ? o.skin2 : o.skin, STEEL = '#c9c9d4';
+    R(10, 37, 5, 3, '#2a1a14'); R(17, 37, 5, 3, '#2a1a14');
+    R(11, 29, 4, 8, o.pants); R(17, 29, 4, 8, o.pants);
+    if (o.skirt) { R(9, 28 + b, 14, 8, o.skirt); R(15, 30 + b, 2, 6, o.pants); }
+    R(8, 26 + b, 4, 9, o.coat2); R(20, 26 + b, 4, 7, o.coat2);
+    R(9, 16 + b, 14, 13, o.coat); R(14, 16 + b, 4, 11, o.shirt);
+    if (o.susp) { R(11, 16 + b, 2, 11, o.susp); R(19, 16 + b, 2, 11, o.susp); }
+    R(9, 27 + b, 14, 2, '#2a1a14'); R(15, 27 + b, 2, 2, '#e8b84a');
+    if (o.bando) for (let i = 0; i < 4; i++) R(10 + i * 3, 18 + b + i * 2, 2, 2, '#e8b84a');
+    if (o.shoulder) { R(7, 15 + b, 6, 4, '#8d949c'); R(7, 15 + b, 6, 1, STEEL); }
+    R(12, 8 + b, 8, 8, o.skin); R(17, 11 + b, 2, 2, o.eye);
+    if (o.metal) { R(12, 13 + b, 8, 1, '#33333d'); R(12, 8 + b, 1, 8, o.skin2); }
+    if (o.stubble) R(13, 14 + b, 7, 2, '#8a6450');
+    if (o.beard) { R(12, 13 + b, 8, 4, o.beard); R(14, 17 + b, 5, 2, o.beard); }
+    if (o.band) R(12, 15 + b, 8, 3, o.band);
+    if (o.long) { R(10, 6 + b, 11, 4, o.hair); R(9, 8 + b, 4, 12, o.hair); R(8, 14 + b, 3, 8, o.hair); } else if (o.hair) R(11, 9 + b, 2, 5, o.hair);
+    if (o.hat) { const hw = o.vwide ? 24 : o.wide ? 20 : 16, t = o.flat ? 4 : o.tall ? 0 : 2; R(16 - hw / 2, 7 + b, hw, 2, o.hat); R(11, t + b, 10, 7 - t, o.hat); R(11, 6 + b, 10, 1, o.hband); if (!o.flat) R(14, t - 1 + b, 4, 1, o.hat); if (o.lamp) { R(18, 3 + b, 3, 3, '#ffd34a'); R(19, 4 + b, 1, 1, '#fff'); } }
+    if (o.bigarm) { R(19, 16 + b, 9, 7, '#6d747c'); R(27, 15 + b, 6, 9, '#8d949c'); R(21, 19 + b, 5, 2, '#c98a3a'); R(33, 16 + b, 3, 2, STEEL); R(33, 21 + b, 3, 2, STEEL); return; }
+    R(20, 18 + b, 7, 3, o.coat2); R(26, 18 + b, 3, 3, hand);
+    if (o.gun === 'pistol') { R(28, 17 + b, 6, 2, STEEL); R(28, 19 + b, 2, 3, '#5a3a22'); R(30, 18 + b, 2, 1, '#c98a3a'); }
+    else if (o.gun === 'twin') { R(28, 17 + b, 6, 2, STEEL); R(28, 19 + b, 2, 2, '#5a3a22'); R(22, 22 + b, 4, 2, o.coat2); R(25, 22 + b, 2, 2, hand); R(27, 22 + b, 6, 2, STEEL); }
+    else if (o.gun === 'rifle') { R(26, 17 + b, 14, 2, '#3a2a20'); R(33, 16 + b, 8, 1, STEEL); }
+    else if (o.gun === 'saber') { R(28, 5 + b, 2, 14, STEEL); R(29, 4 + b, 1, 2, STEEL); R(27, 18 + b, 4, 2, '#e8b84a'); }
+  };
+}
+function mech(o) { // one chassis, dressed differently for each pilot
+  return (R, f) => { const b = f ? 1 : 0, IRON = '#1f1a1c', BONE = '#efe2c4';
+    R(12, 56, 13, 4, IRON); R(31, 56, 13, 4, IRON); R(15, 40, 8, 16, o.dark); R(33, 40, 8, 16, o.dark); R(14, 47, 10, 3, o.trim); R(32, 47, 10, 3, o.trim);
+    R(2, 24 + b, 8, 12, o.dark); R(2, 34 + b, 8, 3, o.trim);
+    R(12, 4 + b, 4, 12, IRON); R(40, 4 + b, 4, 12, IRON); R(11, 4 + b, 6, 2, o.trim); R(39, 4 + b, 6, 2, o.trim);
+    R(10, 16 + b, 36, 25, o.main); R(10, 16 + b, 36, 2, o.trim); R(10, 38 + b, 36, 3, o.dark); for (let i = 0; i < 4; i++) R(13 + i * 9, 35 + b, 2, 2, IRON);
+    R(6, 14 + b, 10, 9, o.dark); R(40, 14 + b, 10, 9, o.dark); R(6, 14 + b, 10, 1, o.trim); R(40, 14 + b, 10, 1, o.trim);
+    R(22, 21 + b, 12, 9, IRON); R(23, 22 + b, 10, 7, o.glow); R(26, 24 + b, 4, 3, '#fff6c8');
+    R(22, 6 + b, 12, 10, o.dark); R(24, 9 + b, 8, 3, o.eye); R(22, 6 + b, 12, 1, o.trim);
+    if (o.horns) { R(8, 27 + b, 6, 3, BONE); R(3, 24 + b, 6, 3, BONE); R(0, 21 + b, 4, 3, BONE); R(42, 27 + b, 6, 3, BONE); R(47, 24 + b, 6, 3, BONE); R(52, 21 + b, 4, 3, BONE); }
+    if (o.bull) { R(18, 4 + b, 4, 3, BONE); R(34, 4 + b, 4, 3, BONE); R(16, 1 + b, 3, 4, BONE); R(37, 1 + b, 3, 4, BONE); R(26, 14 + b, 4, 3, '#e8b84a'); }
+    if (o.rose) { R(26, 32 + b, 4, 4, '#e6a83e'); R(27, 33 + b, 2, 2, o.glow); R(8, 12 + b, 6, 2, o.trim); R(42, 12 + b, 6, 2, o.trim); }
+    if (o.claw) { R(46, 22 + b, 9, 11, o.dark); R(54, 20 + b, 7, 4, '#c9c9d4'); R(54, 31 + b, 7, 4, '#c9c9d4'); R(59, 23 + b, 2, 3, '#c9c9d4'); R(59, 29 + b, 2, 3, '#c9c9d4'); }
+    else { R(46, 24 + b, 12, 6, o.dark); R(56, 23 + b, 5, 8, '#c9c9d4'); R(50, 26 + b, 5, 2, o.trim); } };
+}
+const DEF = {
+  colt: { w: 36, h: 40, ax: 16, draw: cowpoke({ hat: '#5a4030', hband: '#2a1a14', wide: 1, coat: '#6a4630', coat2: '#57382a', shirt: '#efe2c4', pants: '#2a2228', skin: '#e2a878', eye: '#2a1a14', band: '#c23a2c', hair: '#2a1a14', stubble: 1, shoulder: 1, gun: 'pistol' }) },
+  ruby: { w: 36, h: 40, ax: 16, draw: cowpoke({ coat: '#7a1f33', coat2: '#1d1a22', shirt: '#1d1a22', pants: '#3a2a26', skirt: '#5c1626', skin: '#f0c09a', eye: '#2a6a62', hair: '#a8421f', long: 1, gun: 'twin' }) },
+  gus: { w: 38, h: 40, ax: 16, draw: cowpoke({ hat: '#8a7a52', hband: '#3a2a20', flat: 1, lamp: 1, coat: '#b9a98a', coat2: '#9a8a6e', shirt: '#b9a98a', susp: '#5a3a22', pants: '#5a4a3a', skin: '#d9a078', eye: '#2a1a14', beard: '#b8b8b8', bigarm: 1 }) },
+  mateo: { w: 36, h: 40, ax: 16, draw: cowpoke({ hat: '#c9a25a', hband: '#2f6a4a', vwide: 1, coat: '#2f6a4a', coat2: '#245238', shirt: '#efe2c4', pants: '#3a2a20', skin: '#b87a52', eye: '#2a1a14', hair: '#16131a', gun: 'saber' }) },
+  devil: { w: 36, h: 40, ax: 16, draw: cowpoke({ hat: '#16131a', hband: '#8a2f2f', wide: 1, coat: '#3a2a2e', coat2: '#2c2024', shirt: '#6a4a3a', pants: '#2a2228', skin: '#d9a078', eye: '#2a1a14', band: '#b3362c', bando: 1, gun: 'pistol' }) },
+  tinman: { w: 44, h: 40, ax: 16, draw: cowpoke({ hat: '#3a4250', hband: '#c98a3a', tall: 1, coat: '#3a4a62', coat2: '#2e3c50', shirt: '#2a2f3a', pants: '#2c2c34', skin: '#8d949c', skin2: '#6d747c', eye: '#ff5a3a', metal: 1, gun: 'rifle' }) },
+  silas: { w: 36, h: 40, ax: 16, draw: cowpoke({ hat: '#0f0d12', hband: '#8a2f2f', wide: 1, coat: '#1d1a22', coat2: '#141218', shirt: '#9a2a2a', pants: '#141218', skin: '#d9a078', eye: '#ff7a2e', hair: '#16131a', gun: 'pistol' }) },
+  crawler: { w: 64, h: 64, ax: 28, draw: (R, f) => { const b = f ? 1 : 0;
+    R(10, 60, 14, 4, '#2a2228'); R(34, 60, 14, 4, '#2a2228'); R(14, 44, 8, 16, '#4a4048'); R(36, 44, 8, 16, '#4a4048'); R(13, 50, 10, 3, '#c98a3a'); R(35, 50, 10, 3, '#c98a3a');
+    R(12, 38 + b, 34, 7, '#3a3038'); R(8, 14 + b, 42, 26, '#4a5262'); R(8, 20 + b, 42, 2, '#c98a3a'); R(8, 32 + b, 42, 2, '#c98a3a');
+    for (let i = 0; i < 5; i++) R(11 + i * 9, 36 + b, 2, 2, '#2a2228');
+    R(28, 22 + b, 16, 9, '#1d1a22'); R(30, 24 + b, 12, 5, '#ff4a33'); R(38, 24 + b, 2, 5, '#ffb09a');
+    R(12, 23 + b, 12, 7, '#1d1a22'); R(14, 25 + b, 8, 1, '#efe2c4'); R(14, 27 + b, 6, 1, '#efe2c4');
+    R(40, 2 + b, 6, 12, '#3a3038'); R(39, 2 + b, 8, 2, '#c98a3a'); R(14, 6 + b, 5, 8, '#3a3038'); R(13, 6 + b, 7, 2, '#c98a3a');
+    R(46, 24 + b, 14, 7, '#3a3038'); R(58, 21 + b, 5, 5, '#c9c9d4'); R(58, 29 + b, 5, 5, '#c9c9d4'); R(50, 26 + b, 6, 3, '#c98a3a'); } },
+  longhorn: { w: 155, h: 150, ax: 70, s: 2.5, draw: mech({ main: '#7a5236', dark: '#4a3024', trim: '#c98a3a', glow: '#ff7a2e', eye: '#ffd34a', horns: 1 }) },
+  rose: { w: 155, h: 150, ax: 70, s: 2.5, draw: mech({ main: '#8a2238', dark: '#4e1422', trim: '#e6a83e', glow: '#ff9a5a', eye: '#ffe9a8', rose: 1 }) },
+  lode: { w: 155, h: 150, ax: 70, s: 2.5, draw: mech({ main: '#c2a44e', dark: '#6a5a30', trim: '#3a3038', glow: '#ff7a2e', eye: '#ffd34a', claw: 1 }) },
+  toro: { w: 155, h: 150, ax: 70, s: 2.5, draw: mech({ main: '#2f6a4a', dark: '#1e4530', trim: '#c9a25a', glow: '#ff7a2e', eye: '#ff4a33', bull: 1 }) },
+  devourer: { w: 60, h: 58, ax: 30, draw: (R, f) => { const b = f ? 1 : 0;
+    R(6, 50, 48, 8, '#80503c'); R(2, 54, 56, 4, '#80503c'); R(18, 20 + b, 26, 34 - b, '#9a6a44');
+    for (let y = 24; y < 52; y += 7) { R(16, y + b, 30, 3, '#5a3a2a'); R(18, y + 3 + b, 26, 1, '#c99a6a'); }
+    R(12, 4 + b, 36, 18, '#8a5a3a'); R(12, 4 + b, 36, 3, '#5a3a2a'); R(18, 8 + b, 24, 11, '#2a1218'); R(24, 11 + b, 12, 5, f ? '#ffb03a' : '#ff7a2e');
+    for (const x of [19, 24, 29, 34, 39]) { R(x, 8 + b, 2, 3, '#fff'); R(x, 16 + b, 2, 3, '#fff'); } R(18, 12 + b, 2, 3, '#fff'); R(40, 12 + b, 2, 3, '#fff'); } },
+  toad: { w: 30, h: 18, ax: 14, draw: (R, f) => { const b = f ? 1 : 0;
+    R(0, 10, 8, 3, '#8a7a52'); R(7, 14, 4, 4, '#6a5a3a'); R(16, 14, 4, 4, '#6a5a3a'); R(6, 7 + b, 16, 8, '#a8946a'); R(8, 5 + b, 3, 3, '#5a4a30'); R(13, 4 + b, 3, 4, '#5a4a30'); R(18, 5 + b, 3, 3, '#5a4a30');
+    R(20, 4 + b, 9, 8, '#a8946a'); R(22, 1 + b, 2, 4, '#efe2c4'); R(26, 1 + b, 2, 4, '#efe2c4'); R(24, 6 + b, 2, 2, '#ff4a33'); R(24, 10 + b, 6, 2, '#5a4a30'); } },
+  tnt: { w: 18, h: 18, ax: 9, draw: R => { R(1, 4, 16, 14, '#9a3a2a'); R(1, 4, 16, 2, '#c2523a'); R(1, 10, 16, 3, '#efe2c4'); R(4, 11, 2, 1, '#2a1a14'); R(8, 11, 2, 1, '#2a1a14'); R(12, 11, 2, 1, '#2a1a14'); R(8, 1, 2, 3, '#3a2a20'); R(9, 0, 2, 1, '#ffd34a'); } },
+  bar: { w: 28, h: 20, ax: 14, draw: R => { R(0, 8, 28, 12, '#7a5a3a'); R(0, 8, 28, 2, '#9a7648'); R(0, 14, 28, 1, '#4a3424'); R(9, 8, 1, 12, '#4a3424'); R(18, 8, 1, 12, '#4a3424'); R(3, 0, 9, 8, '#8a4a2a'); R(3, 2, 9, 1, '#c9c9d4'); R(3, 5, 9, 1, '#c9c9d4'); R(15, 4, 11, 4, '#c9b08a'); R(15, 6, 11, 1, '#a08a66'); } },
+  iron: { w: 28, h: 20, ax: 14, draw: R => { R(0, 3, 28, 17, '#5a626e'); R(0, 3, 28, 2, '#8d949c'); R(0, 11, 28, 1, '#33333d'); for (const x of [2, 12, 23]) { R(x, 6, 2, 2, '#c9c9d4'); R(x, 15, 2, 2, '#c9c9d4'); } R(9, 3, 1, 17, '#33333d'); R(18, 3, 1, 17, '#33333d'); } },
+  debris: { w: 28, h: 16, ax: 14, draw: R => { R(2, 8, 24, 8, '#80503c'); R(6, 3, 10, 8, '#96603f'); R(15, 5, 9, 7, '#6a4030'); R(8, 5, 4, 2, '#b77d4e'); R(18, 7, 3, 2, '#96603f'); R(0, 12, 6, 4, '#6a4030'); } },
+  cart: { w: 34, h: 20, ax: 17, draw: R => { R(3, 4, 28, 11, '#5a4a4e'); R(1, 3, 32, 2, '#c98a3a'); R(6, 0, 6, 3, '#3a3038'); R(14, 1, 7, 2, '#3a3038'); R(22, 0, 5, 3, '#3a3038'); R(6, 14, 6, 6, '#2a2228'); R(22, 14, 6, 6, '#2a2228'); R(8, 16, 2, 2, '#c9c9d4'); R(24, 16, 2, 2, '#c9c9d4'); } },
+};
+const SPR = {};
+function spr(kind, f) { const k = kind + (f ? 1 : 0); const d = DEF[kind], z = d.s || 1; return SPR[k] || (SPR[k] = mk(d.w, d.h, R => d.draw(z > 1 ? (a, b, w, h, c) => { const x = Math.round(a * z), y = Math.round(b * z); R(x, y, Math.round((a + w) * z) - x, Math.round((b + h) * z) - y, c); } : R, f))); } // s scales a code-drawn mech to about three times a person's height
+/* painted look-test sprites (AI-generated references, not shippable) replace the code-drawn stand-ins where they exist */
+const ART = { colt: 'colt-mercer', ruby: 'ruby-belle-callahan', gus: 'gus-mcgraw', mateo: 'mateo-reyes', silas: 'silas-crowe', tinman: 'deacon', longhorn: 'longhorn', devourer: 'copper-ridge-devourer' };
+const artReady = Object.keys(window.TEXART ? ART : {}).map(k => new Promise(res => { const a = window.TEXART[ART[k]]; if (!a) return res(); const im = new Image();
+  im.onload = () => { const mkc = () => { const c = document.createElement('canvas'); c.width = a.w + 2; c.height = a.h + 2; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(im, 1, 1); return [c, x]; };
+    const img = mkc()[0], [wht, y] = mkc(); y.globalCompositeOperation = 'source-atop'; y.fillStyle = '#fff'; y.fillRect(0, 0, wht.width, wht.height);
+    DEF[k] = { w: a.w, h: a.h, ax: a.ax, art: 1, left: a.left }; SPR[k + '0'] = SPR[k + '1'] = { img, wht }; res(); };
+  im.onerror = res; im.src = a.src; }));
+
+/* ---------- background: dusk over a rail town in the badlands, painted once ---------- */
+const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+(() => {
+  const x = bg.getContext('2d'), R = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(a, b, w, h); };
+  const sky = ['#2a1a48', '#3c1f55', '#5a2558', '#86304f', '#b8432f', '#dc6a30', '#f09a3e', '#ffc864']; sky.forEach((c, i) => R(0, i * 17, W, 17, c));
+  for (let dy = -34; dy <= 34; dy++) { const w = Math.round(Math.sqrt(34 * 34 - dy * dy)); R(346 - w, 104 + dy, w * 2, 1, '#ffe9a8'); }
+  [[0, 96, 70, 44], [56, 108, 60, 32], [150, 100, 90, 40], [228, 112, 50, 28], [400, 92, 80, 48]].forEach(([a, b, w, h]) => { R(a, b, w, h, '#5a2a4a'); R(a + 6, b - 6, w - 18, 6, '#5a2a4a'); });
+  R(0, 136, W, 6, '#392a26');
+  // a distant walker crossing the horizon, to say mechs exist out there
+  R(286, 118, 10, 10, '#2a1430'); R(288, 128, 2, 9, '#2a1430'); R(293, 128, 2, 9, '#2a1430'); R(296, 121, 7, 2, '#2a1430'); R(289, 114, 2, 4, '#2a1430');
+  // town silhouettes: saloon front, water tower, trestle
+  R(14, 106, 46, 34, '#2a1430'); R(10, 100, 54, 8, '#2a1430'); R(22, 118, 8, 12, '#ffc864'); R(40, 118, 8, 12, '#ffc864');
+  R(84, 92, 22, 16, '#2a1430'); R(86, 108, 2, 30, '#2a1430'); R(102, 108, 2, 30, '#2a1430'); R(82, 89, 26, 3, '#2a1430');
+  for (let i = 0; i < 9; i++) { R(330 + i * 18, 124, 2, 14, '#2a1430'); } R(326, 122, 154, 3, '#2a1430');
+  const gr = ['#b77d4e', '#b0764a', '#a86e46', '#9f6742', '#96603f', '#8b583c', '#80503c']; gr.forEach((c, i) => R(0, 142 + i * 19, W, 19, c)); // the badlands palette from the design document
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 150; i++) { const a = rnd() * W, b = 146 + rnd() * 122; R(a | 0, b | 0, 2, 1, rnd() < .5 ? '#d8ae70' : '#6a4030'); }
+  [[6, 150], [466, 250], [4, 252]].forEach(([a, b]) => { R(a, b, 4, 16, '#2f6a4a'); R(a - 4, b + 4, 4, 3, '#2f6a4a'); R(a - 4, b + 1, 2, 4, '#2f6a4a'); R(a + 4, b + 7, 4, 3, '#2f6a4a'); R(a + 6, b + 3, 2, 5, '#2f6a4a'); });
+})();
+
+/* ---------- Cowboy Arts. cost = Grit, heat = Nerve raised, shape = tiles hit around the target ---------- */
+const TYPES = ['Gunplay', 'Brawling', 'Frontier Tricks', 'Support'];
+const ARTS = {
+  colt: [
+    { n: 'Quick Draw', t: 'Gunplay', cost: 0, heat: 6, dmg: 18, shape: 'tile', d: 'A free shot from Old Faithful at one tile.' },
+    { n: 'Dust Devil', t: 'Frontier Tricks', cost: 1, heat: 8, dmg: 10, shape: 'tile', push: [1, 0, 1], d: 'Blows the target back one tile.' },
+    { n: 'Ricochet', t: 'Gunplay', cost: 2, heat: 12, dmg: 15, shape: 'cross', d: 'The bullet skips to every tile next to the target.' },
+    { n: 'Six-Shooter', t: 'Gunplay', cost: 2, heat: 12, dmg: 34, shape: 'tile', d: 'Empties the cylinder into one tile.' } ],
+  ruby: [
+    { n: 'Double Trouble', t: 'Gunplay', cost: 0, heat: 6, dmg: 13, shape: 'pair', d: 'Free. Both irons: the target tile and the one behind it.' },
+    { n: 'Hot Temper', t: 'Gunplay', cost: 2, heat: 12, dmg: 16, shape: 'tile', fire: 1, d: 'Sets the tile alight. Oil burns longer.' },
+    { n: 'Barroom Brawl', t: 'Brawling', cost: 1, heat: 8, dmg: 12, shape: 'tile', push: ['away', 1], d: 'Knocks the target one tile away from Ruby\u2019s row, or straight back if they share a row.' },
+    { n: 'Southern Hospitality', t: 'Support', cost: 2, heat: 4, heal: 34, d: 'Mends the most hurt posse member.' },
+    { n: 'House Special', t: 'Support', cost: 1, heat: 4, gritUp: 2, d: 'A round on the house: every other posse member regains 2 Grit.' } ],
+  gus: [
+    { n: 'Scattershot', t: 'Gunplay', cost: 0, heat: 8, dmg: 14, shape: 'col', d: 'A free blast down the whole column.' },
+    { n: 'Get Over Here', t: 'Frontier Tricks', cost: 1, heat: 8, dmg: 8, shape: 'tile', push: [-1, 0, 2], d: 'The grapple arm drags the target two tiles toward the posse.' },
+    { n: 'Iron Fist', t: 'Brawling', cost: 1, heat: 8, dmg: 24, shape: 'tile', stagger: 1, d: 'Staggers the target: its marked attack is cancelled.' },
+    { n: 'Powder Keg', t: 'Frontier Tricks', cost: 2, heat: 6, shape: 'tile', keg: 1, d: 'Plants a keg on an enemy tile. The next hit or shove sets it off.' },
+    { n: 'Old Reliable', t: 'Support', cost: 2, heat: 4, build: 1, d: 'Stacks a barricade in front of the posse member who needs it most.' } ],
+  mateo: [
+    { n: 'Saber Cut', t: 'Brawling', cost: 0, heat: 6, dmg: 17, shape: 'tile', d: 'A free slash at one tile.' },
+    { n: 'Lasso', t: 'Frontier Tricks', cost: 1, heat: 8, dmg: 8, shape: 'tile', push: [-1, 0, 1], d: 'Pulls the target one tile toward the posse.' },
+    { n: 'Roundup', t: 'Frontier Tricks', cost: 2, heat: 10, dmg: 8, shape: 'row', push: [-1, 0, 1], all: 1, d: 'Pulls every enemy in the row one tile toward the posse.' },
+    { n: 'Giddy-up', t: 'Support', cost: 1, heat: 4, haste: 1, d: 'Hurries the posse member furthest down the turn order to act next.' } ],
+  longhorn: [
+    { n: 'Iron Barrage', t: 'Gunplay', cost: 0, heat: 10, dmg: 30, shape: 'row', d: 'Rakes the whole row.' },
+    { n: 'Horn Breaker', t: 'Brawling', cost: 0, heat: 10, dmg: 36, shape: 'tile', push: [1, 0, 2], d: 'Rams the target back two tiles.' },
+    { n: 'Stampede', t: 'Brawling', cost: 0, heat: 14, dmg: 34, shape: 'cross', d: 'Charges through the target and everything beside it.' } ],
+  rose: [
+    { n: 'Rose Volley', t: 'Gunplay', cost: 0, heat: 10, dmg: 28, shape: 'pair', d: 'Twin cannons: the target tile and the one behind it.' },
+    { n: 'Furnace Bloom', t: 'Gunplay', cost: 0, heat: 12, dmg: 22, shape: 'cross', fire: 1, d: 'A cross of fire.' },
+    { n: 'Field Surgery', t: 'Support', cost: 0, heat: 4, heal: 26, all: 1, d: 'Mends the whole posse.' } ],
+  lode: [
+    { n: 'Claw Crush', t: 'Brawling', cost: 0, heat: 10, dmg: 40, shape: 'tile', stagger: 1, d: 'Crushes and staggers the target.' },
+    { n: 'Drag Line', t: 'Frontier Tricks', cost: 0, heat: 8, dmg: 16, shape: 'tile', push: [-1, 0, 3], d: 'Hauls the target all the way to the front.' },
+    { n: 'Blast Charge', t: 'Frontier Tricks', cost: 0, heat: 14, dmg: 34, shape: 'cross', d: 'A mining charge in a cross shape. Clears rubble and cover.' } ],
+  toro: [
+    { n: 'Gore', t: 'Brawling', cost: 0, heat: 10, dmg: 34, shape: 'tile', push: [1, 0, 2], d: 'Throws the target back two tiles.' },
+    { n: 'Bull Rush', t: 'Brawling', cost: 0, heat: 12, dmg: 26, shape: 'row', d: 'Charges down the whole row.' },
+    { n: 'Corral', t: 'Frontier Tricks', cost: 0, heat: 10, dmg: 20, shape: 'col', push: [-1, 0, 1], all: 1, d: 'Hits the column and drags everyone in it one tile forward.' } ],
+};
+const MECH = { colt: ['longhorn', 'Longhorn'], ruby: ['rose', 'Scarlet Rose'], gus: ['lode', 'The Motherlode'], mateo: ['toro', 'El Toro'] };
+const COMBOS = [
+  { pair: ['colt', 'gus'], n: 'Lead & Iron', t: 'Combination', cost: 2, heat: 14, dmg: 30, shape: 'cross', push: [1, 0, 1], d: 'With Gus or Colt acting just before: a cross-shaped blast that throws the target back.' },
+  { pair: ['colt', 'ruby'], n: 'Lovers\u2019 Quarrel', t: 'Combination', cost: 2, heat: 14, dmg: 24, shape: 'row', fire: 1, d: 'With Ruby or Colt acting just before: a row of gunfire that leaves it burning.' },
+  { pair: ['colt', 'mateo'], n: 'The Wild Bunch', t: 'Combination', cost: 2, heat: 14, dmg: 24, shape: 'col', push: [-1, 0, 1], all: 1, d: 'With Mateo or Colt acting just before: hits the column and ropes everyone in it forward.' } ];
+const SWITCH = { n: 'Shoot the rail switch', t: 'Gunplay', cost: 0, heat: 10, sw: 1, d: 'Once per fight. The ore cart runs down the railed row and shunts enemies to the front.' };
+const MOLO = { n: 'Throw a molotov', t: 'Brawling', cost: 0, heat: 10, dmg: 8, shape: 'cross', fire: 1, stock: 1, d: 'An item. The posse carries two. Sets a cross of tiles alight and burns down wooden barricades.' };
+const DEFEND = { n: 'Defend', t: 'Support', cost: 0, heat: -6, guard: 1, d: 'Halves damage taken until this fighter\u2019s next turn.' };
+const HOLD = { n: 'Hold your fire', t: 'Frontier Tricks', cost: 0, heat: -10, hold: 1, d: 'Act after the next fighter. Exposed until then. Cools Nerve.' };
+
+const ENC = {
+  yard: { name: 'Rail yard shootout', foes: [['tinman', 'Tinman', 5, 1, 70, 9], ['devil', 'Dust Devil', 6, 1, 65, 11], ['devil', 'Dust Devil', 7, 3, 65, 8], ['tinman', 'Tinman', 4, 3, 70, 10], ['crawler', 'Rail Crawler', 7, 2, 190, 5, 1]],
+    tnt: [[4, 0], [7, 0]], oil: [], lit: [[5, 2], [6, 2]], bars: [[5, 0, 'wood'], [6, 3, 'iron']] },
+  worm: { name: 'Copper Ridge Devourer', foes: [['devourer', 'Devourer', 6, 1, 340, 6, 1], ['toad', 'Ironhorn Toad', 4, 0, 50, 12], ['toad', 'Ironhorn Toad', 5, 2, 50, 11], ['toad', 'Ironhorn Toad', 4, 3, 50, 10], ['toad', 'Ironhorn Toad', 7, 3, 50, 9]],
+    tnt: [[5, 0], [7, 2]], oil: [[4, 1], [6, 3]], lit: [], bars: [[6, 0, 'debris'], [5, 3, 'debris']] },
+};
+const PLAN = { devil: [['tile', 18], ['cross', 8, 1]], tinman: [['row', 13]], crawler: [['col', 24], ['cross', 20]], devourer: [['cross', 22, 0, 1], ['row', 20], ['col', 22, 0, 1]], toad: [['tile', 11]] };
+const G = { tok: 0, enc: 'yard', auto: true, units: [], fx: [], t: 0, shake: 0, cursor: null, hover: null, bars: [], tnt: [] };
+const wait = ms => { const t = G.tok; return new Promise((res, rej) => setTimeout(() => t === G.tok ? res() : rej('stop'), ms)); };
+const say = s => { logEl.textContent = s; };
+function pop(x, y, text, cls) { const s = document.createElement('span'); s.className = 'pop ' + (cls || ''); s.textContent = text; s.style.left = x / W * 100 + '%'; s.style.top = y / H * 100 + '%'; hud.append(s); setTimeout(() => s.remove(), calm ? 1400 : 900); }
+const kindOf = u => u.mech ? MECH[u.kind][0] : u.kind;
+const popU = (u, text, cls) => pop(u.px, u.py - DEF[kindOf(u)].h - 8, text, cls);
+const alive = side => G.units.filter(u => u.side === side && !u.dead);
+// a boarded mech covers two by two tiles, anchored at its top-left tile
+const cells = u => u.mech ? [[u.c, u.r], [u.c + 1, u.r], [u.c, u.r + 1], [u.c + 1, u.r + 1]] : [[u.c, u.r]];
+const at = (c, r, side) => G.units.filter(u => !u.dead && (side == null || u.side === side) && cells(u).some(q => q[0] === c && q[1] === r));
+const tntAt = (c, r) => G.tnt.findIndex(q => q[0] === c && q[1] === r);
+const barAt = (c, r) => G.bars.find(b => b.c === c && b.r === r);
+function chip(b, n, fire) { // wear down or destroy a barricade or rubble; iron and rubble do not burn
+  if (!b || (fire && b.kind !== 'wood')) return; b.hp -= n;
+  if (b.hp <= 0) { G.bars.splice(G.bars.indexOf(b), 1); const f = feet(b.c, b.r); G.fx.push({ k: 'boom', x: f[0], y: f[1] - 6, r: 10, t: G.t, life: .3 }); pop(f[0], f[1] - 24, b.kind === 'debris' ? 'Cleared' : 'Cover down', 'info'); }
+}
+// in cover: a barricade on the next tile toward the other side. Cover halves aimed shots, not blasts or fire. Mechs are too big for it.
+const coverOf = u => { if (u.mech) return null; const b = barAt(u.c + (u.side ? -1 : 1), u.r); return b && b.kind !== 'debris' ? b : null; };
+const noon = () => G.heat >= 40 && G.heat <= 75, rattled = () => G.heat > 75;
+function addHeat(n) { G.heat = Math.max(0, Math.min(100, G.heat + n)); }
+function shape(sh, c, r, side) { // tiles on one side of the street
+  const lo = side ? HALF : 0, hi = lo + HALF - 1, out = [], add = (a, b) => { if (a >= lo && a <= hi && b >= 0 && b < ROWS) out.push([a, b]); };
+  if (sh === 'tile') add(c, r); else if (sh === 'pair') { add(c, r); add(c + 1, r); } else if (sh === 'row') for (let a = lo; a <= hi; a++) add(a, r); else if (sh === 'col') for (let b = 0; b < ROWS; b++) add(c, b);
+  else { add(c, r); add(c - 1, r); add(c + 1, r); add(c, r - 1); add(c, r + 1); }
+  return out;
+}
+function order(n) { const sim = G.units.filter(u => !u.dead).map(u => ({ u, nt: u.nt })), out = []; while (out.length < n && sim.length) { sim.sort((a, b) => a.nt - b.nt); out.push(sim[0].u); sim[0].nt += 100 / sim[0].u.spd; } return out; }
+// can this posse member stand with its top-left at (c, r)? size 2 for a mech
+function roomFor(u, c, r, size) { for (let a = c; a < c + size; a++) for (let b = r; b < r + size; b++) { if (a < 0 || a >= HALF || b < 0 || b >= ROWS || barAt(a, b) || at(a, b).some(x => x !== u)) return false; } return true; }
+const mechSpot = u => [[u.c, u.r], [u.c - 1, u.r], [u.c, u.r - 1], [u.c - 1, u.r - 1]].find(q => roomFor(u, q[0], q[1], 2));
+
+function setup(enc) {
+  G.tok++; G.enc = enc; const E = ENC[enc];
+  const mkU = (kind, name, c, r, hp, spd, side, extra) => Object.assign({ kind, name, c, r, hp, max: hp, spd, side, nt: 100 / spd + Math.random(), dead: false, mech: 0, mhp: 0, mmax: 1, exposed: false, guard: false, flash: 0, lunge: 0, px: feet(c, r)[0], py: feet(c, r)[1], intent: null, n: 0, steam: 0 }, extra);
+  // starting spots follow the battlefield diagram in the design document
+  G.units = [mkU('colt', 'Colt', 1, 1, 110, 10, 0, { grit: 6, gmax: 6, steam: 72 }), mkU('ruby', 'Ruby', 0, 2, 90, 11, 0, { grit: 7, gmax: 7, steam: 30 }), mkU('gus', 'Gus', 2, 2, 140, 7, 0, { grit: 5, gmax: 5, steam: 40 }), mkU('mateo', 'Mateo', 1, 3, 100, 12, 0, { grit: 6, gmax: 6, steam: 30 })]
+    .concat(E.foes.map(f => mkU(f[0], f[1], f[2], f[3], f[4], f[5], 1, { immovable: !!f[6] })));
+  G.tnt = E.tnt.map(q => q.slice()); G.oil = new Set(E.oil.map(q => key(q[0], q[1]))); G.fire = new Map(); E.lit.forEach(q => G.fire.set(key(q[0], q[1]), 10));
+  G.bars = [[1, 0, 'wood'], [3, 2, 'wood']].concat(E.bars).map(q => ({ c: q[0], r: q[1], kind: q[2], hp: q[2] === 'iron' ? 6 : q[2] === 'debris' ? 2 : 3 }));
+  G.molo = 2; G.cartUsed = false; G.cartX = null; G.lastAlly = null;
+  G.heat = 20; G.chain = 0; G.call = TYPES[Math.random() * 4 | 0]; G.cur = null; G.pending = null; G.fx = []; G.sel = 0; G.hits = 0;
+  bannerEl.hidden = true; menuEl.hidden = true; document.querySelectorAll('#enc [data-enc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.enc === enc));
+  run().catch(e => { if (e !== 'stop') throw e; });
+}
+async function run() {
+  await wait(500);
+  for (;;) {
+    if (!alive(0).length || !alive(1).length) { const won = alive(0).length > 0; bannerEl.textContent = won ? 'Posse rides on' : 'Left in the dust'; bannerEl.hidden = false; menuEl.hidden = true; G.cur = null; say(won ? 'The street is clear.' : 'The posse is down.'); await wait(3600); setup(G.enc); return; }
+    const u = order(1)[0]; G.cur = u; let held = false;
+    if (u.side === 0) held = await playerTurn(u); else await enemyTurn(u);
+    if (!held) u.nt += 100 / u.spd;
+    await wait(260);
+  }
+}
+
+/* ---------- damage, shoving, kegs, fire ---------- */
+function damage(u, amt, direct) {
+  if (u.dead) return; const cb = direct ? coverOf(u) : null; if (cb) { amt *= .5; pop(u.px, u.py - 6, 'Cover', 'info'); chip(cb, 1); }
+  if (u.side === 0) { if (u.guard) amt *= .5; if (u.exposed) amt *= 1.25; if (rattled()) amt *= 1.3; u.steam = Math.min(100, u.steam + 6); }
+  amt = Math.max(1, Math.round(amt)); u.flash = G.t + .16; popU(u, '-' + amt, u.side ? '' : 'bad'); if (u.side) G.hits++;
+  if (u.mech) { u.mhp -= amt; if (u.mhp <= 0) { G.fx.push({ k: 'boom', x: u.px, y: u.py - 20, r: 26, t: G.t, life: .45 }); popU(u, 'Mech down', 'info'); u.mech = 0; u.grit = 0; } return; } // the mech takes the hit; losing it early costs the pilot their Grit
+  u.hp = Math.max(0, u.hp - amt);
+  if (u.hp <= 0) { u.dead = true; u.intent = null; G.fx.push({ k: 'boom', x: u.px, y: u.py - 12, r: 12, t: G.t, life: .35 }); }
+}
+function setFire(c, r) { const k = key(c, r), oily = G.oil.delete(k); G.fire.set(k, Math.max(G.fire.get(k) || 0, oily ? 12 : 6)); chip(barAt(c, r), 9, true); }
+async function detonate(c, r) {
+  const i = tntAt(c, r); if (i < 0) return; G.tnt.splice(i, 1); const f = feet(c, r);
+  G.fx.push({ k: 'boom', x: f[0], y: f[1] - 8, r: 34, t: G.t, life: .45 }); G.shake = G.t + .3; pop(f[0], f[1] - 30, 'BOOM', 'info');
+  at(c, r, 1).forEach(q => damage(q, 40));
+  const near = shape('cross', c, r, 1).filter(q => q[0] !== c || q[1] !== r);
+  near.forEach(q => at(q[0], q[1], 1).forEach(z => damage(z, 20)));
+  [[c, r]].concat(near).forEach(q => { chip(barAt(q[0], q[1]), 9); if (G.oil.has(key(q[0], q[1]))) setFire(q[0], q[1]); });
+  await wait(260); for (const q of near) if (tntAt(q[0], q[1]) >= 0) await detonate(q[0], q[1]);
+}
+async function push(u, dx, dy, n) {
+  if (u.dead) return; if (u.immovable) { popU(u, 'Won\u2019t budge', 'info'); return; }
+  for (let i = 0; i < n && !u.dead; i++) {
+    const c = u.c + dx, r = u.r + dy;
+    if (c < HALF || c >= COLS || r < 0 || r >= ROWS || barAt(c, r) || at(c, r, 1).some(q => q.immovable)) { popU(u, 'Slam', 'info'); damage(u, 8); chip(barAt(c, r), 1); break; }
+    u.c = c; u.r = r; await wait(130);
+    if (tntAt(c, r) >= 0) { await detonate(c, r); break; }
+  }
+}
+const pushDir = (u, a, r) => a.push[0] === 'away' ? (r > u.r ? [0, 1, a.push[1]] : r < u.r ? [0, -1, a.push[1]] : [1, 0, a.push[1]]) : a.push;
+
+/* ---------- a posse member's turn ---------- */
+function artsOf(u) {
+  if (u.mech) return ARTS[MECH[u.kind][0]].concat(G.cartUsed ? [] : [SWITCH]);
+  const out = ARTS[u.kind].slice(), la = G.lastAlly;
+  COMBOS.forEach(cb => { if (cb.pair.includes(u.kind) && la && la !== u && !la.dead && cb.pair.includes(la.kind)) out.push(cb); });
+  if (u.steam >= 100) out.push({ n: 'Summon ' + MECH[u.kind][1], t: 'Mechanical', cost: 0, heat: 0, mech: 1, d: 'Board the mech. It covers two by two tiles, has its own health and lasts three of this fighter\u2019s turns.' });
+  if (G.molo > 0) out.push(MOLO); if (!G.cartUsed) out.push(SWITCH); out.push(DEFEND); if (!u.held) out.push(HOLD); return out;
+}
+function buildSpot() { // the tile in front of the posse member who most needs cover
+  const ok = p => !p.mech && !coverOf(p) && p.c + 1 < HALF && !at(p.c + 1, p.r).length && !barAt(p.c + 1, p.r);
+  const p = alive(0).filter(ok).sort((a, b) => (threat(b) - threat(a)) || a.hp / a.max - b.hp / b.max)[0]; return p ? [p.c + 1, p.r] : null;
+}
+const costOf = a => Math.max(0, a.cost - (noon() && a.cost > 0 ? 1 : 0));
+const canUse = (u, a) => u.grit >= costOf(a) && (!a.build || !!buildSpot()) && (!a.mech || (!alive(0).some(p => p.mech) && !!mechSpot(u)));
+function buildMenu(u) {
+  menuEl.textContent = ''; const b = document.createElement('b'); b.textContent = u.name + (u.mech ? ' in ' + MECH[u.kind][1] + ' \u2022 ' + u.mech + ' turns left' : ' \u2022 Grit ' + u.grit + '/' + u.gmax + ' \u2022 Steam ' + Math.round(u.steam) + '%'); menuEl.append(b);
+  const arts = artsOf(u); if (G.sel >= arts.length || !canUse(u, arts[G.sel]) || !arts[G.sel].shape) G.sel = 0;
+  arts.forEach((a, i) => { const bt = document.createElement('button'); bt.type = 'button'; bt.disabled = !canUse(u, a); if (a.t === G.call) bt.className = 'call'; if (a.mech || a.pair) bt.className = 'big';
+    bt.setAttribute('aria-pressed', a.shape ? i === G.sel : false);
+    const k = document.createElement('span'); if (i < 9) k.innerHTML = '<kbd>' + (i + 1) + '</kbd>'; k.append(a.n + (a.stock ? ' (' + G.molo + ' left)' : '')); const c = document.createElement('i'); c.textContent = a.t + (costOf(a) ? ' \u2022 ' + costOf(a) + ' Grit' : ''); bt.append(k, c);
+    bt.addEventListener('pointerenter', () => { desc.textContent = a.d; }); bt.addEventListener('focus', () => { desc.textContent = a.d; });
+    bt.addEventListener('click', () => pick(i)); menuEl.append(bt); });
+  const desc = document.createElement('p'); desc.textContent = arts[G.sel].d; menuEl.append(desc); menuEl.hidden = false;
+}
+function pick(i) { // menu click or number key
+  const p = G.pending; if (!p) return; takeOver(); const a = artsOf(p.u)[i]; if (!a || !canUse(p.u, a)) return;
+  if (a.shape) { G.sel = i; buildMenu(p.u); } else answer({ a });
+}
+function answer(act) { const p = G.pending; if (!p) return; G.pending = null; p.res(act); }
+function takeOver() { if (G.auto) { G.auto = false; say('You have the reins. Pick an art, then click an enemy tile.'); } }
+function ask(u) {
+  return new Promise((res, rej) => { const t = G.tok; G.pending = { u, res };
+    const tick = () => { if (t !== G.tok) return rej('stop'); if (G.pending && G.pending.u === u && G.auto) { answer(think(u)); } else if (G.pending && G.pending.u === u) setTimeout(tick, 400); };
+    setTimeout(tick, 750); });
+}
+function clickTile(c, r) {
+  const p = G.pending; if (!p) return; const u = p.u;
+  if (c < HALF) { if (G.moved) return; if (u.mech) { c = Math.min(c, HALF - 2); r = Math.min(r, ROWS - 2); if ((c !== u.c || r !== u.r) && roomFor(u, c, r, 2)) answer({ move: [c, r] }); } else if (roomFor(u, c, r, 1)) answer({ move: [c, r] }); return; }
+  const a = artsOf(u)[G.sel]; if (a && a.shape && canUse(u, a)) answer({ a, c, r });
+}
+async function playerTurn(u) {
+  u.exposed = false; u.guard = false; u.grit = Math.min(u.gmax, u.grit + 1); G.moved = false; G.sel = 0;
+  if (cells(u).some(q => G.fire.has(key(q[0], q[1])))) { popU(u, 'Burning', 'bad'); damage(u, 10); await wait(320); if (u.dead) return false; }
+  for (;;) {
+    buildMenu(u); const act = await ask(u);
+    if (act.move) { u.c = act.move[0]; u.r = act.move[1]; G.moved = true; await wait(200); continue; }
+    const a = act.a; u.grit -= costOf(a);
+    if (a.mech) { const q = mechSpot(u); u.c = q[0]; u.r = q[1]; u.mech = 3; u.mhp = u.mmax = 160; u.steam = 0; G.shake = G.t + .35; G.fx.push({ k: 'boom', x: u.px, y: u.py - 16, r: 30, t: G.t, life: .5 }); popU(u, MECH[u.kind][1] + '!', 'info'); say(u.name + ' boards ' + MECH[u.kind][1] + '.'); await wait(650); continue; }
+    menuEl.hidden = true;
+    if (a.hold) { const nx = order(2)[1]; if (nx && nx !== u) u.nt = nx.nt + .001; u.exposed = true; u.held = true; addHeat(a.heat); popU(u, 'Holding', 'info'); say(u.name + ' holds fire and lets ' + (nx ? nx.name : 'the next one') + ' go first.'); await wait(350); return true; }
+    const before = G.hits;
+    if (a.guard) { u.guard = true; popU(u, 'Defending', 'info'); say(u.name + ' digs in.'); await wait(350); }
+    else if (a.build) { const q = buildSpot(), f = feet(q[0], q[1]); G.bars.push({ c: q[0], r: q[1], kind: 'wood', hp: 3 }); u.lunge = G.t + .2; pop(f[0], f[1] - 24, 'Barricade up', 'heal'); say(u.name + ' uses ' + a.n + '.'); await wait(450); }
+    else if (a.heal) { const list = a.all ? alive(0) : [alive(0).sort((p, q) => p.hp / p.max - q.hp / q.max)[0]]; u.lunge = G.t + .2; list.forEach(p => { p.hp = Math.min(p.max, p.hp + a.heal); popU(p, '+' + a.heal, 'heal'); }); say(u.name + ' uses ' + a.n + '.'); await wait(450); }
+    else if (a.gritUp) { alive(0).forEach(p => { if (p !== u) { p.grit = Math.min(p.gmax, p.grit + a.gritUp); popU(p, '+' + a.gritUp + ' Grit', 'heal'); } }); say(u.name + ' uses ' + a.n + '.'); await wait(450); }
+    else if (a.haste) { const p = alive(0).filter(x => x !== u).sort((x, y) => y.nt - x.nt)[0]; if (p) { p.nt = u.nt + .001; popU(p, 'Giddy-up', 'heal'); say(u.name + ' hurries ' + p.name + ' along.'); } await wait(400); }
+    else if (a.sw) await runCart(u);
+    else { await useArt(u, a, act.c, act.r); if (a.stock) G.molo--; }
+    const hit = G.hits - before;
+    addHeat(a.t === G.call ? -20 : a.heat); if (a.t === G.call) pop(W - 70, 44, 'Called it: Nerve cools', 'heal');
+    if (!u.mech) u.steam = Math.min(100, u.steam + (hit ? 16 + 6 * (hit - 1) : 4));
+    if (hit) G.chain++; G.call = TYPES[Math.random() * 4 | 0]; G.lastAlly = u;
+    u.held = false; if (u.mech && !--u.mech) { popU(u, MECH[u.kind][1] + ' steams off', 'info'); }
+    return false;
+  }
+}
+async function useArt(u, a, c, r) {
+  const direct = (a.shape === 'tile' || a.shape === 'pair' || a.shape === 'row') && !a.fire, tiles = shape(a.shape, c, r, 1), mult = (1 + .15 * G.chain) * (noon() ? 1.25 : rattled() ? .85 : 1), src = [u.px + 14, u.py - 20];
+  u.lunge = G.t + .22; say(u.name + ' uses ' + a.n + (G.chain ? ', chain x' + (G.chain + 1) : '') + '.');
+  if (a.keg) { const f = feet(c, r); if (tntAt(c, r) < 0 && !barAt(c, r)) { G.tnt.push([c, r]); pop(f[0], f[1] - 24, 'Keg planted', 'info'); } else pop(f[0], f[1] - 24, 'No room', 'info'); await wait(400); return; }
+  tiles.forEach(q => { const f = feet(q[0], q[1]); G.fx.push({ k: 'shot', x1: src[0], y1: src[1], x2: f[0], y2: f[1] - 12, t: G.t, life: .16 }); G.fx.push({ k: 'tile', c: q[0], r: q[1], t: G.t + .1, life: .25, col: '#ffe9a8' }); });
+  await wait(200);
+  const seen = new Set(); for (const q of tiles) at(q[0], q[1], 1).forEach(f => { if (!seen.has(f)) { seen.add(f); damage(f, a.dmg * mult, direct); if (a.stagger && !f.dead && f.intent) { f.intent = null; popU(f, 'Staggered', 'info'); } } });
+  tiles.forEach(q => chip(barAt(q[0], q[1]), a.shape === 'cross' ? 9 : 1));
+  for (const q of tiles) if (tntAt(q[0], q[1]) >= 0) await detonate(q[0], q[1]);
+  if (a.fire) tiles.forEach(q => setFire(q[0], q[1]));
+  if (a.push) { const d = pushDir(u, a, r), who = a.all ? [...seen] : at(c, r, 1); who.sort((p, q) => d[0] < 0 ? p.c - q.c : q.c - p.c); for (const f of who) await push(f, d[0], d[1], d[2]); }
+  await wait(300);
+}
+async function runCart(u) {
+  G.cartUsed = true; u.lunge = G.t + .22; say(u.name + ' shoots the rail switch. The ore cart is loose.'); G.fx.push({ k: 'shot', x1: u.px + 14, y1: u.py - 20, x2: 474, y2: tileY(RAIL) + 2, t: G.t, life: .18 }); await wait(260);
+  const carried = []; let stop = HALF;
+  for (let c = COLS - 1; c >= HALF; c--) {
+    G.cartX = feet(c, RAIL)[0]; const here = at(c, RAIL, 1), wall = here.find(q => q.immovable);
+    chip(barAt(c, RAIL), 9); here.forEach(q => damage(q, 30)); if (here.length) G.shake = G.t + .15;
+    if (wall) { stop = c + 1; pop(G.cartX, tileY(RAIL), 'Crash', 'info'); break; }
+    here.forEach(q => { if (!q.dead) carried.push(q); }); carried.forEach(q => { q.c = c; }); await wait(190);
+  }
+  carried.forEach(q => { if (stop < COLS) q.c = Math.max(q.c, stop); }); await wait(250); G.cartX = null;
+}
+// self-play choice for the demo: step out of danger, then take the art that hits the most
+const hot = (c, r) => G.fire.has(key(c, r)) || G.units.some(f => !f.dead && f.intent && f.intent.tiles.some(q => q[0] === c && q[1] === r));
+const threat = u => cells(u).some(q => hot(q[0], q[1]));
+function think(u) {
+  if (!G.moved && !u.mech && threat(u)) { const free = []; for (let c = 0; c < HALF; c++) for (let r = 0; r < ROWS; r++) if (roomFor(u, c, r, 1) && !hot(c, r)) free.push([c, r]); const cost = p => Math.abs(p[0] - u.c) + Math.abs(p[1] - u.r) - (barAt(p[0] + 1, p[1]) ? 2 : 0); if (free.length) { free.sort((p, q) => cost(p) - cost(q)); return { move: free[0] }; } }
+  if (!G.moved && !u.mech && !coverOf(u)) { const spot = G.bars.filter(b => b.kind !== 'debris' && b.c >= 1 && b.c < HALF && roomFor(u, b.c - 1, b.r, 1) && !hot(b.c - 1, b.r) && Math.abs(b.c - 1 - u.c) + Math.abs(b.r - u.r) <= 2)[0]; if (spot) return { move: [spot.c - 1, spot.r] }; }
+  const arts = artsOf(u).filter(a => canUse(u, a)), mech = arts.find(a => a.mech); if (mech) return { a: mech };
+  const hurt = alive(0).some(p => p.hp < p.max * .5), heal = arts.find(a => a.heal >= 12); if (hurt && heal) return { a: heal };
+  const bd = arts.find(a => a.build); if (bd && alive(0).some(p => threat(p)) && Math.random() < .5) return { a: bd };
+  const gu = arts.find(a => a.gritUp); if (gu && alive(0).filter(p => p !== u && p.grit < 2).length > 1) return { a: gu };
+  let best = null, bs = -1;
+  for (const a of arts) {
+    if (a.sw) { const n = shape('row', HALF, RAIL, 1).reduce((m, q) => m + at(q[0], q[1], 1).length, 0), s = n * 26 + Math.random() * 4; if (n > 1 && s > bs) { bs = s; best = { a }; } continue; }
+    if (!a.shape) continue;
+    for (let c = HALF; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
+      let s = 0, any = false;
+      if (a.keg) { if (tntAt(c, r) >= 0 || barAt(c, r)) continue; const n = shape('cross', c, r, 1).reduce((m, z) => m + at(z[0], z[1], 1).length, 0); if (n < 2 || G.tnt.length > 2) continue; s = n * 12; any = true; }
+      else for (const q of shape(a.shape, c, r, 1)) { const fs = at(q[0], q[1], 1); fs.forEach(f => { s += Math.min(f.hp, a.dmg * ((a.shape === 'tile' || a.shape === 'pair' || a.shape === 'row') && !a.fire && coverOf(f) ? .5 : 1)) + 4; if (a.stagger && f.intent) s += 14; any = true; }); if (a.fire && fs.length) s += 6;
+        if (tntAt(q[0], q[1]) >= 0) { const n = shape('cross', q[0], q[1], 1).reduce((m, z) => m + at(z[0], z[1], 1).length, 0); if (n) { s += n * 24; any = true; } } if (a.fire && G.oil.has(key(q[0], q[1])) && fs.length) s += 12; }
+      const tg = at(c, r, 1); if (a.push && tg.length && !tg[0].immovable) { const d = pushDir(u, a, r), dc = c + d[0], dr = r + d[1]; if (dc < HALF || dc >= COLS || dr < 0 || dr >= ROWS || barAt(dc, dr)) s += 6; else if (tntAt(dc, dr) >= 0) s += 44; else if (at(dc, dr, 1).length) s += 20; }
+      if (!any) continue; if (a.pair) s += 10; if (a.t === G.call && G.heat > 50) s += 16; if (G.heat + a.heat > 75 && a.t !== G.call) s -= 12; s -= costOf(a) * 2; s += Math.random() * 4;
+      if (s > bs) { bs = s; best = { a, c, r }; }
+    }
+  }
+  if (rattled() && !u.held && !u.mech && bs < 40) return { a: HOLD };
+  return best || { a: artsOf(u)[0], c: HALF + 1, r: 1 };
+}
+
+/* ---------- an enemy's turn: land the marked attack, shuffle, mark the next one ---------- */
+async function enemyTurn(u) {
+  G.chain = 0; G.lastAlly = null; menuEl.hidden = true;
+  for (const [k, v] of G.fire) { if (v <= 1) G.fire.delete(k); else G.fire.set(k, v - 1); }
+  if (G.fire.has(key(u.c, u.r))) { popU(u, 'Burning', 'info'); damage(u, 12); await wait(300); if (u.dead) return; }
+  const free = () => { const out = []; for (let c = HALF; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (!at(c, r, 1).length && tntAt(c, r) < 0 && !barAt(c, r)) out.push([c, r]); return out; };
+  const near = () => free().filter(q => Math.abs(q[0] - u.c) + Math.abs(q[1] - u.r) === 1);
+  if (at(u.c, u.r, 1).length > 1 && !u.immovable) { const f = near()[0] || free()[0]; if (f) { u.c = f[0]; u.r = f[1]; await wait(220); } }
+  if (u.intent) {
+    const it = u.intent; u.intent = null; u.lunge = G.t + .22; say(u.name + (it.fire ? ' throws a molotov.' : ' attacks.'));
+    it.tiles.forEach(q => { const f = feet(q[0], q[1]); G.fx.push({ k: 'shot', x1: u.px - 14, y1: u.py - 20, x2: f[0], y2: f[1] - 12, t: G.t, life: .16, col: '#ff8a6a' }); G.fx.push({ k: 'tile', c: q[0], r: q[1], t: G.t + .1, life: .3, col: '#ff6b55' }); });
+    await wait(220); const hitSet = new Set(); it.tiles.forEach(q => at(q[0], q[1], 0).forEach(p => hitSet.add(p))); hitSet.forEach(p => damage(p, it.dmg, it.direct));
+    it.tiles.forEach(q => { if (it.fire) setFire(q[0], q[1]); else chip(barAt(q[0], q[1]), 1); });
+    if (it.rubble) { const q = it.tiles[0]; if (!at(q[0], q[1]).length && !barAt(q[0], q[1]) && G.bars.filter(b => b.kind === 'debris' && b.c < HALF).length < 3) { G.bars.push({ c: q[0], r: q[1], kind: 'debris', hp: 2 }); pop(feet(q[0], q[1])[0], feet(q[0], q[1])[1] - 20, 'Rubble', 'info'); } }
+    if (hitSet.size) addHeat(5); else pop(W / 2 - 90, 146, 'Dodged', 'heal'); await wait(320);
+  }
+  if (u.kind === 'devourer') { const f = free(); if (f.length) { const q = f[Math.random() * f.length | 0], old = [u.c, u.r]; popU(u, 'Burrows', 'info'); u.c = q[0]; u.r = q[1]; u.px = feet(q[0], q[1])[0]; u.py = feet(q[0], q[1])[1]; if (G.bars.filter(b => b.kind === 'debris' && b.c >= HALF).length < 4 && tntAt(old[0], old[1]) < 0 && !at(old[0], old[1]).length) G.bars.push({ c: old[0], r: old[1], kind: 'debris', hp: 2 }); G.shake = G.t + .2; await wait(300); } }
+  else if (!u.immovable && Math.random() < .4) { const f = near(); if (f.length) { const q = f.find(z => { const b = barAt(z[0] - 1, z[1]); return b && b.kind !== 'debris'; }) || f[Math.random() * f.length | 0]; u.c = q[0]; u.r = q[1]; await wait(220); } }
+  const targets = alive(0); if (!targets.length) return; const tg = targets[Math.random() * targets.length | 0], pl = PLAN[u.kind][u.n++ % PLAN[u.kind].length];
+  u.intent = { tiles: shape(pl[0], tg.c, tg.r, 0), dmg: pl[1], fire: !!pl[2], rubble: !!pl[3], direct: (pl[0] === 'tile' || pl[0] === 'row') && !pl[2] };
+}
+
+/* ---------- drawing ---------- */
+function poly(c, r) { const x = tileX(c, r), y = tileY(r); g.beginPath(); g.moveTo(x + SK, y); g.lineTo(x + SK + TW, y); g.lineTo(x + TW, y + TH); g.lineTo(x, y + TH); g.closePath(); }
+function disc(x, y, r, col) { g.fillStyle = col; for (let dy = -r; dy <= r; dy++) { const w = Math.round(Math.sqrt(r * r - dy * dy)); g.fillRect(Math.round(x - w), Math.round(y + dy), w * 2, 1); } }
+function drawSprite(kind, f, x, y, flip, white) {
+  const d = DEF[kind], s = spr(kind, f), im = white ? s.wht : s.img; x = Math.round(x); y = Math.round(y) - (d.art && f ? 1 : 0);
+  if (flip) { g.save(); g.translate(x, y); g.scale(-1, 1); g.drawImage(im, -d.ax - 1, -d.h - 1); g.restore(); } else g.drawImage(im, x - d.ax - 1, y - d.h - 1);
+}
+function preview() { // tiles the selected art would hit at the hovered or cursor tile
+  const p = G.pending, q = G.hover || G.cursor; if (!p || G.auto || !q) return null; const u = p.u, a = artsOf(u)[G.sel];
+  if (q[0] < HALF) { if (G.moved) return null; if (u.mech) { const c = Math.min(q[0], HALF - 2), r = Math.min(q[1], ROWS - 2); return roomFor(u, c, r, 2) ? { own: [[c, r], [c + 1, r], [c, r + 1], [c + 1, r + 1]] } : null; } return roomFor(u, q[0], q[1], 1) ? { own: [q] } : null; }
+  return a && a.shape ? { tiles: shape(a.shape, q[0], q[1], 1), push: a.push ? pushDir(u, a, q[1]) : null, q } : null;
+}
+let last = 0;
+function frame(ms) {
+  const dt = Math.min(.05, (ms - last) / 1000 || 0); last = ms; G.t += dt; const bob = Math.floor(G.t * 2.5) % 2;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(bg, 0, 0);
+  if (!calm && G.shake > G.t) g.translate(Math.round(Math.random() * 4 - 2), Math.round(Math.random() * 4 - 2));
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const k = key(c, r), x = tileX(c, r), y = tileY(r);
+    g.fillStyle = '#392a2670'; g.fillRect(x + SK, y, 2, 1); g.fillRect(x + SK + TW - 2, y, 2, 1); g.fillRect(x, y + TH - 1, 2, 1); g.fillRect(x + TW - 2, y + TH - 1, 2, 1); // corner marks only: the grid has no lines
+    if (G.oil.has(k)) { g.fillStyle = '#2a1830'; g.fillRect(x + 12, y + 8, 30, 9); g.fillRect(x + 18, y + 5, 18, 14); g.fillStyle = '#5a3a6a'; g.fillRect(x + 22, y + 8, 7, 2); }
+    if (G.fire.has(k)) for (let i = 0; i < 6; i++) { const h = 5 + ((Math.floor(G.t * 9) + i * 3) % 6); g.fillStyle = i % 2 ? '#ffd34a' : '#ff7a2e'; g.fillRect(x + 10 + i * 6, y + TH - 4 - h, 4, h); }
+  }
+  // rail along one row of the enemy side, with the ore cart parked at the far end
+  { const y = tileY(RAIL) + 10, x0 = tileX(HALF, RAIL) + 2; g.fillStyle = '#4a2a22'; for (let x = x0; x < 478; x += 9) g.fillRect(x, y - 2, 3, 8); g.fillStyle = '#c9c9d4'; g.fillRect(x0, y, 480 - x0, 1); g.fillRect(x0, y + 4, 480 - x0, 1);
+    if (!G.cartUsed) { g.fillStyle = '#3a2a20'; g.fillRect(474, y - 22, 2, 14); g.fillStyle = '#ff4a33'; g.fillRect(472, y - 26, 6, 5); } }
+  // marked tiles: where each enemy will hit on its next turn
+  for (const u of G.units) if (!u.dead && u.intent) for (const q of u.intent.tiles) { g.save(); poly(q[0], q[1]); g.clip(); g.fillStyle = (u.intent.fire ? '#ff9a2e' : '#ff3b2f') + (Math.floor(G.t * 3) % 2 ? '55' : '33'); g.fillRect(0, 0, W, H); g.strokeStyle = u.intent.fire ? '#ffb03a' : '#ff6b55'; g.beginPath(); const x = tileX(q[0], q[1]), y = tileY(q[1]); for (let i = -TH; i < TW + SK; i += 7) { g.moveTo(x + i, y + TH); g.lineTo(x + i + TH, y); } g.stroke(); g.restore(); }
+  const pv = preview();
+  if (pv && pv.tiles) { pv.tiles.forEach(q => { poly(q[0], q[1]); g.fillStyle = '#ffe9a833'; g.fill(); g.strokeStyle = '#ffe9a8'; g.lineWidth = 2; g.stroke(); }); if (pv.push) { const f = feet(pv.q[0], pv.q[1]); g.fillStyle = '#ffe9a8'; for (let i = 1; i <= 3; i++) g.fillRect(f[0] + pv.push[0] * i * 7 - 1, f[1] - 2 + pv.push[1] * i * 5, 3, 3); } }
+  if (pv && pv.own) pv.own.forEach(q => { poly(q[0], q[1]); g.strokeStyle = '#49bfae'; g.lineWidth = 2; g.stroke(); });
+  if (G.cur && !G.cur.dead && G.cur.side === 0) cells(G.cur).forEach(q => { poly(q[0], q[1]); g.strokeStyle = '#e6a83e'; g.lineWidth = 2; g.stroke(); });
+  if (G.cursor && !G.auto) { poly(G.cursor[0], G.cursor[1]); g.strokeStyle = '#fff'; g.lineWidth = 1; g.stroke(); }
+  g.lineWidth = 1;
+  // everything standing on the field, back row first
+  const list = G.tnt.map(q => ({ r: q[1], c: q[0], tnt: 1 })); G.bars.forEach(b => list.push({ r: b.r, c: b.c, bar: b }));
+  for (const u of G.units) if (!u.dead) {
+    let tx, ty, i = 0;
+    if (u.mech) { tx = (feet(u.c, u.r + 1)[0] + feet(u.c + 1, u.r + 1)[0]) / 2; ty = feet(u.c, u.r + 1)[1]; }
+    else { const mates = at(u.c, u.r, u.side).filter(m => !m.mech), f = feet(u.c, u.r); i = Math.max(0, mates.indexOf(u)); tx = f[0] + (i - (mates.length - 1) / 2) * 12; ty = f[1] + i * 2; }
+    const k = Math.min(1, dt * 12); u.px += (tx - u.px) * k; u.py += (ty - u.py) * k; list.push({ r: (u.mech ? u.r + 1 : u.r) + .2 + i * .01, c: u.c, u });
+  }
+  if (!G.cartUsed || G.cartX != null) list.push({ r: RAIL + .5, cart: 1 });
+  list.sort((a, b) => a.r - b.r || a.c - b.c);
+  for (const d of list) {
+    if (d.tnt) { const f = feet(d.c, d.r); drawSprite('tnt', 0, f[0], f[1] + 2, false); continue; }
+    if (d.bar) { const f = feet(d.c, d.r), kd = d.bar.kind === 'wood' ? 'bar' : d.bar.kind; drawSprite(kd, 0, f[0], f[1] + 3, false); if (d.bar.kind !== 'debris') for (let i = 0; i < d.bar.hp; i++) { g.fillStyle = '#efe2c4'; g.fillRect(f[0] - d.bar.hp * 2 + i * 4, f[1] + 5, 3, 2); } continue; }
+    if (d.cart) { drawSprite('cart', 0, G.cartX != null ? G.cartX : 460, tileY(RAIL) + 19, false); continue; }
+    const u = d.u, kind = kindOf(u), lg = u.lunge > G.t ? (u.side ? -6 : 6) : 0;
+    g.fillStyle = '#0005'; g.fillRect(Math.round(u.px - DEF[kind].ax * .6), Math.round(u.py - 1), Math.round(DEF[kind].w * .6), 3);
+    drawSprite(kind, bob ^ (u.c + u.r) % 2, u.px + lg, u.py, (u.side === 1) !== !!DEF[kind].left, u.flash > G.t);
+    const bw = u.mech ? 60 : 22, by = Math.round(u.py - DEF[kind].h - 6), bx = Math.round(u.px - bw / 2), hp = u.mech ? u.mhp / u.mmax : u.hp / u.max;
+    g.fillStyle = '#000'; g.fillRect(bx - 1, by - 1, bw + 2, 5); g.fillStyle = u.side ? '#ff6b55' : u.mech ? '#e6a83e' : '#6fe08c'; g.fillRect(bx, by, Math.round(bw * Math.max(0, hp)), 3);
+    if (coverOf(u)) { g.fillStyle = '#000'; g.fillRect(bx - 8, by - 1, 6, 6); g.fillStyle = '#49bfae'; g.fillRect(bx - 7, by, 4, 4); }
+    if (u.side === 0 && !u.mech) { g.fillStyle = '#000'; g.fillRect(bx - 1, by + 4, u.gmax * 4 + 1, 4); for (let i = 0; i < u.gmax; i++) { g.fillStyle = i < u.grit ? '#e6a83e' : '#4a3a30'; g.fillRect(bx + i * 4, by + 5, 3, 2); }
+      g.fillStyle = '#000'; g.fillRect(bx - 1, by + 8, bw + 2, 3); g.fillStyle = u.steam >= 100 && Math.floor(G.t * 4) % 2 ? '#fff' : '#8fe8ff'; g.fillRect(bx, by + 9, Math.round(bw * u.steam / 100), 1); }
+    if (u.intent && Math.floor(G.t * 3) % 2) { g.fillStyle = '#ff3b2f'; g.fillRect(Math.round(u.px) - 1, by - 10, 3, 5); g.fillRect(Math.round(u.px) - 1, by - 4, 3, 2); }
+  }
+  G.fx = G.fx.filter(f => G.t < f.t + f.life);
+  for (const f of G.fx) { if (G.t < f.t) continue; const k = (G.t - f.t) / f.life;
+    if (f.k === 'shot') { g.fillStyle = f.col || '#fff6c8'; for (let i = 0; i < 8; i++) { const a = Math.min(1, k + i * .05); g.fillRect(Math.round(f.x1 + (f.x2 - f.x1) * a), Math.round(f.y1 + (f.y2 - f.y1) * a), 2, 2); } }
+    else if (f.k === 'boom') { disc(f.x, f.y, f.r * (.4 + k * .6), k < .4 ? '#fff6c8' : k < .7 ? '#ffb03a' : '#d8572f'); if (k < .7) disc(f.x, f.y, f.r * k * .6, '#fff'); }
+    else if (f.k === 'tile') { poly(f.c, f.r); g.globalAlpha = 1 - k; g.fillStyle = f.col; g.fill(); g.globalAlpha = 1; } }
+  hudUpdate(); requestAnimationFrame(frame);
+}
+let hudKey = '';
+function hudUpdate() {
+  const ord = order(8), k = ord.map(u => u.name).join() + '|' + G.units.map(u => u.hp + ':' + (u.grit || 0) + ':' + u.mech + ':' + Math.round(u.mhp) + ':' + u.exposed + ':' + u.guard + ':' + Math.round(u.steam)).join() + '|' + Math.round(G.heat) + G.call + G.chain + (G.cur ? G.cur.name : '');
+  if (k === hudKey) return; hudKey = k;
+  orderEl.textContent = ''; ord.forEach(u => { const s = document.createElement('span'); if (u.side) s.className = 'foe'; s.textContent = u.name; orderEl.append(s); });
+  const fill = $('#heat'); fill.style.width = G.heat + '%'; fill.className = 'fill' + (rattled() ? ' over' : noon() ? ' noon' : '');
+  $('#heatname').textContent = 'Nerve' + (G.chain > 1 ? ' \u2022 chain x' + G.chain : ''); $('#callout').textContent = 'Called: ' + G.call;
+  $('#heatnote').textContent = rattled() ? 'Rattled: weaker hits, harder knocks' : noon() ? 'High Noon: hits +25%, arts cost 1 less' : 'Build it up to High Noon';
+  partyEl.textContent = ''; alive(0).concat(G.units.filter(u => u.side === 0 && u.dead)).forEach(u => { const d = document.createElement('div'); d.className = u.dead ? 'down' : u === G.cur ? 'cur' : ''; const a = document.createElement('span'); a.textContent = u.name; const e = document.createElement('em');
+    e.textContent = u.dead ? 'down' : u.mech ? 'mech ' + Math.max(0, Math.round(u.mhp)) + ' HP \u2022 ' + u.mech + ' turns' : u.hp + ' HP \u2022 steam ' + Math.round(u.steam) + '%' + (u.guard ? ' \u2022 defending' : u.exposed ? ' \u2022 exposed' : ''); d.append(a, e); partyEl.append(d); });
+}
+
+/* ---------- input ---------- */
+const toField = ev => { const b = cv.getBoundingClientRect(); return tileAt((ev.clientX - b.left) / b.width * W, (ev.clientY - b.top) / b.height * H); };
+cv.addEventListener('pointermove', ev => { G.hover = toField(ev); });
+cv.addEventListener('pointerleave', () => { G.hover = null; });
+cv.addEventListener('pointerdown', ev => { const q = toField(ev); takeOver(); if (q) { G.cursor = q; clickTile(q[0], q[1]); } });
+window.addEventListener('keydown', ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return; const onField = document.activeElement === cv;
+  if (/^[1-9]$/.test(ev.key) && (onField || document.activeElement === document.body || menuEl.contains(document.activeElement))) { pick(+ev.key - 1); return; }
+  if (!onField) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+  if (d) { ev.preventDefault(); takeOver(); const q = G.cursor || [HALF + 1, 1]; G.cursor = [Math.max(0, Math.min(COLS - 1, q[0] + d[0])), Math.max(0, Math.min(ROWS - 1, q[1] + d[1]))]; }
+  else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); takeOver(); if (G.cursor) clickTile(G.cursor[0], G.cursor[1]); }
+});
+document.querySelectorAll('#enc [data-enc]').forEach(b => b.addEventListener('click', () => setup(b.dataset.enc)));
+$('#restart').addEventListener('click', () => setup(G.enc));
+
+/* ---------- cast cards ---------- */
+const CAST = [
+  ['colt', 'Colt Mercer', 'Gunslinger', 'An outlaw with a code, shot by the man he called a brother. Carries Old Faithful, his grandfather\u2019s steam pistol.'],
+  ['ruby', 'Ruby Belle Callahan', 'Saloon belle and field medic', 'Found Colt in the desert and patched him up. Twin steam irons, a short fuse, and the posse\u2019s healer.'],
+  ['gus', 'Augustus \u201cGus\u201d McGraw', 'Prospector and brawler', 'Lost an arm in a mine collapse and built a better one. Grapples, staggers, plants powder kegs and stacks cover.'],
+  ['mateo', 'Mateo Reyes', 'Vaquero', 'A rancher turned bounty hunter after the railroad took his family\u2019s land. Lasso and saber, and the best at rounding enemies up.'],
+  ['longhorn', 'Longhorn', 'Colt\u2019s mech', 'An armoured gunslinger with longhorn horns across its chest. Summoned at a full Steam Gauge for three turns.'],
+  ['rose', 'Scarlet Rose', 'Ruby\u2019s mech', 'Burgundy and brass. Fire and field repairs.'],
+  ['lode', 'The Motherlode', 'Gus\u2019s mech', 'A converted mining machine with a giant claw. Slow, tough, and good at moving the battlefield around.'],
+  ['toro', 'El Toro', 'Mateo\u2019s mech', 'A green bull of a machine that charges whole rows.'],
+  ['devil', 'Dust Devil', 'Outlaw', 'Silas\u2019s gang. A pistol shot one turn, a molotov the next.'],
+  ['tinman', 'Tinman', 'Mechanical infantry', 'A railroad company rifle on legs. Covers a whole row.'],
+  ['crawler', 'Rail Crawler', 'Railroad construction machine', 'Too heavy to shove. Stomps a column, then a cross.'],
+  ['devourer', 'Copper Ridge Devourer', 'Giant sandworm boss', 'Burrows to a new tile every turn and leaves rubble behind, on its side and yours.'],
+  ['toad', 'Ironhorn Toad', 'Badlands monster', 'An armoured horned lizard. Small, quick, bites one tile.'],
+  ['silas', 'Silas Crowe', 'Leader of the Dust Devils', 'Colt\u2019s childhood friend, and the one who shot him. Not in these two fights.'],
+];
+const castEl = $('#cast');
+Promise.all(artReady).then(() => {
+CAST.forEach(([kind, name, role, text]) => {
+  const d = DEF[kind], s = spr(kind, 0), sc = d.h > 46 ? 2 : 3, c = document.createElement('canvas'); c.width = (d.w + 2) * sc; c.height = (d.h + 2) * sc; c.style.width = c.width + 'px';
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(s.img, 0, 0, c.width, c.height); c.setAttribute('role', 'img'); c.setAttribute('aria-label', name + ' sprite');
+  const card = document.createElement('article'); card.className = 'card'; const body = document.createElement('div');
+  const h = document.createElement('h3'); h.textContent = name; const r = document.createElement('span'); r.className = 'role'; r.textContent = role; const p = document.createElement('p'); p.textContent = text;
+  body.append(h, r, p); card.append(c, body); castEl.append(card);
+});
+
+setup(location.hash === '#worm' ? 'worm' : 'yard');
+requestAnimationFrame(frame);
+});
+})();
+</script>
+</body>
+</html>

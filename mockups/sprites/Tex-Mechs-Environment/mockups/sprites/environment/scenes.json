@@ -1,0 +1,157 @@
+{
+  "canvas": [
+    480,
+    270
+  ],
+  "magnification": 4,
+  "grid": {
+    "columns": 8,
+    "rows": 4,
+    "origin": [
+      16,
+      152
+    ],
+    "tile": [
+      50,
+      24
+    ],
+    "skew": 8,
+    "separation": 10
+  },
+  "scenes": [
+    {
+      "id": "mercys-rest",
+      "encounter": "yard",
+      "layers": [
+        {
+          "file": "mercys-rest/sky.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 1
+        },
+        {
+          "file": "mercys-rest/mesas.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 3
+        },
+        {
+          "file": "mercys-rest/floor.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 0
+        },
+        {
+          "file": "mercys-rest/structures.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 5
+        },
+        {
+          "file": "mercys-rest/dressing.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 0
+        },
+        {
+          "file": "mercys-rest/foreground.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 3
+        }
+      ],
+      "ground": {
+        "sheet": "mercys-rest/ground-tiles.png",
+        "tileSize": [
+          128,
+          128
+        ],
+        "tileOrder": [
+          "packed-dirt",
+          "boardwalk",
+          "rail-gravel",
+          "dry-scrub"
+        ]
+      }
+    },
+    {
+      "id": "copper-ridge",
+      "encounter": "worm",
+      "layers": [
+        {
+          "file": "copper-ridge/sky.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 1
+        },
+        {
+          "file": "copper-ridge/mesas.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 3
+        },
+        {
+          "file": "copper-ridge/floor.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 0
+        },
+        {
+          "file": "copper-ridge/structures.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 5
+        },
+        {
+          "file": "copper-ridge/dressing.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 0
+        },
+        {
+          "file": "copper-ridge/foreground.png",
+          "offset": [
+            0,
+            0
+          ],
+          "travel": 3
+        }
+      ],
+      "ground": {
+        "sheet": "copper-ridge/ground-tiles.png",
+        "tileSize": [
+          128,
+          128
+        ],
+        "tileOrder": [
+          "cracked-badlands",
+          "mine-floor",
+          "loose-sand",
+          "rail-gravel"
+        ]
+      }
+    }
+  ]
+}
