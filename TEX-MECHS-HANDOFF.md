@@ -67,24 +67,26 @@ Sprite sheet format, so you can read the checklists: one PNG per action, 64 x 64
 ## What is in the folder
 
 - `CLAUDE.md`: the project rules Claude Code reads on its own at the start of every session.
-- `HANDOFF.md`: notes from the first concept (a dinosaur fantasy RPG). Whether that concept is shelved has not been decided, so nothing of it has been deleted.
-- `reference image 1.png` to `6.png`: your mood references for the dinosaur concept.
 - `mockups/`: everything else. `mockups/cleanup-candidates.md` lists what is superseded. Nothing has been deleted; that waits until the direction is settled.
 
-## What is not in the folder, or not safe to share yet
+## What is and is not in the repository
 
-- **Nothing has been committed or pushed.** The GitHub repository is empty. You only have these files if Chris sent you the folder.
-- **Before the first commit, three things need fixing:**
-  - `mockups/sprites/Tex-Mechs-Sprites/animation/` contains a folder named after a real tractor brand. Rename or remove it.
-  - `mockups/colt-gun-reference-*.png` are third-party pictures (another work's prop, a shop logo). Keep them out of the repository.
-  - The folder is about 195 MB, mostly zips and generated HTML. Decide what is worth tracking.
-- **The design document** (`Tex-Mechs-GDD.md`) is on Chris's machine, not here. It names other games as influences, so it needs those lines reworded before it can go in the repository.
-- **The shared battle-concept artifact** is at https://claude.ai/artifact/C7MpUqW3bX7zuwiCbd1iaF. It shows the older version.
+The Tex-Mechs material is at https://github.com/ChrisBeWithYou/TexMeks (public). Clone it to get everything this file points to.
+
+Left out on purpose:
+
+- **Third-party gun reference pictures** (another work's prop, a shop logo). Ask Chris for them if you need them; they must not be committed.
+- **A rejected animated sprite set** and its previews, which also used a real tractor brand as a folder name.
+- **Zip files** of folders that are already unpacked, and throwaway screenshots in `mockups/shots/`.
+- **The first concept** (the dinosaur fantasy RPG): `HANDOFF.md`, the six mood reference images and its mockup files stay on Chris's machine for now. `CLAUDE.md` still describes it.
+- **The design document** (`Tex-Mechs-GDD.md`) is on Chris's machine. It names other games as influences, so those lines need rewording before it can go in.
+
+The shared battle-concept artifact is at https://claude.ai/artifact/C7MpUqW3bX7zuwiCbd1iaF. It shows the older version.
 
 ## First session with Claude Code
 
 1. Install Claude Code and sign in. The current instructions are at https://code.claude.com/docs.
-2. Open a terminal in the project folder and run `claude`.
+2. Clone https://github.com/ChrisBeWithYou/TexMeks, open a terminal in that folder and run `claude`.
 3. It reads `CLAUDE.md` automatically. Then say:
 
    > Read TEX-MECHS-HANDOFF.md and mockups/handoff-art-round-4.md, then tell me in a few lines where the project stands and what is waiting on me.
