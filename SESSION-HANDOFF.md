@@ -7,16 +7,11 @@ For the next Claude Code session. Read `CLAUDE.md` first (rules and layout), the
 1. **Folder rename is not done.** Chris wants `C:\Dev\Colton-Game` renamed to `C:\Dev\TexMeks`. It failed from inside the session ("Device or resource busy"). Chris has to close everything open in the folder and run `Rename-Item C:\Dev\Colton-Game TexMeks` in PowerShell. If this session is running in `C:\Dev\TexMeks`, it is done.
    - After the rename, one doc still names the old path: `mockups/cleanup-candidates.md` (the line about the archive). The archive folder itself keeps its name, `C:\Dev\Colton-Game-dinosaur-archive`.
    - The two screenshot scripts no longer hard-code the folder, so they work from either name.
-2. **Uncommitted work, waiting on Chris's say-so to commit and push** (remote `texmeks`, branch `main`):
-   - `CLAUDE.md` (rewritten to cover Tex-Mechs only)
-   - `TEX-MECHS-HANDOFF.md`
-   - `mockups/cleanup-candidates.md`
-   - `mockups/shootlit.sh`, `mockups/direction-2p5d/shoot.sh` (folder path fix)
-   - `SESSION-HANDOFF.md` (this file)
+2. **Nothing is uncommitted.** Everything, including this file, was committed and pushed on 2026-12-24.
 
 ## Git
 
-- Two commits on `main`, both pushed to `texmeks` (https://github.com/ChrisBeWithYou/TexMeks, public): `ce9253b`, `5e14a73`.
+- `main` is pushed to `texmeks` (https://github.com/ChrisBeWithYou/TexMeks, public) and tracks it.
 - Remote `origin` still points at the old, empty repository. It can be removed once Chris agrees.
 - Commit and push only when asked. Before any commit, scan new text and file names for commercial game names (the hard rule in `CLAUDE.md`).
 
