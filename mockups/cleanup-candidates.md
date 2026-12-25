@@ -56,3 +56,7 @@ Now stale, not deleted:
 
 - `sprites/art-reference/HANDOFF.md` and `sprites/art-reference.zip` still hold the round 3 text.
 - The retro background layers in `sprites/Tex-Mechs-Environment/` are superseded as a look target but still feed the current battle concept.
+
+## Moved out 2026-12-22
+
+The earlier dinosaur RPG concept (its handoff, six mood reference images, mockup page, build scripts, sprite sheets and screenshots) was moved to `C:\Dev\Colton-Game-dinosaur-archive`. Nothing was deleted. Lines above that mention it are out of date.

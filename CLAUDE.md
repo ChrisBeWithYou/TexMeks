@@ -4,29 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Pre-production. There is no code, engine, or build tooling yet, so there are no build, run, or test commands. Update this file once the engine is chosen and the project is scaffolded.
+Pre-production. There is no game code, engine project or build tooling yet, so there are no build, run or test commands. Everything here is look-and-feel mockups that open in a browser, plus art handoffs and review material. Update this file once the engine project is scaffolded.
 
-Remote: https://github.com/ChrisBeWithYou/Colton-Game (two-person collaboration).
+Remote: https://github.com/ChrisBeWithYou/TexMeks (git remote `texmeks`). Start with `TEX-MECHS-HANDOFF.md` for where the project stands and what is waiting on a decision.
 
-## Second concept: TexMechs (started 2026-12-21)
+## The game: Tex-Mechs
 
-Chris asked for a new concept "instead" of the dinosaur RPG below. Whether the dinosaur concept is shelved or kept alongside is not confirmed; ask before deleting anything from it.
+"Tex-Mechs" is a working title and has had no trademark check.
 
-- **Pitch:** a western posse RPG. A gunslinger shot by his best friend and left for dead recruits a new posse. Order of flavour: western first, mechs second, a little steampunk. Mechs are rare and high-powered; robot outlaw cowboys and giant monsters exist.
+- **Pitch:** a western posse RPG. A gunslinger, Colt Mercer, is shot by his best friend and left for dead, then recruits a new posse. Order of flavour: western first, mechs second, a little steampunk. Mechs are rare and high-powered; robot outlaw cowboys and giant monsters exist.
 - **Tone:** cool and fun, with humour from the characters. Not silly.
-- **Combat:** turn-based on a grid, with each side on its own half, shoving enemies onto shared tiles, telegraphed enemy attacks, terrain you can set off, turn-order trading, and a shared meter with a sweet-spot band. Skills are called Cowboy Arts and cost points (Grit in the mockup).
-- **Mockup:** `mockups/texmechs.html`, one self-contained page with code-drawn placeholder pixel art. "TexMechs" is a working title and has had no trademark check.
-
-## Game vision (dinosaur RPG, the first concept)
-
-A fantasy RPG with dinosaurs and magic in a 16-bit retro style. These are the agreed design pillars from the initial brainstorm:
-
-- **Visuals:** 16-bit era graphics, 2D sprites on a 2.5D sprite-based map.
-- **Equipment:** weapons are equippable, and the equipped weapon must be visible on the character sprite. This affects how character art and animation are structured (layered or per-weapon sprite sets), so decide on it before producing character art.
-- **Music:** jungle-themed metal; "16-bit meets metal", a hybrid of real recorded instruments and retro chip sounds.
-- **Genre:** RPG. Turn-based with a timed button press on attacks is the current lean; action RPG is the alternative. Not final.
-- **Story and setting:** a fantasy world with magic where humans and dinosaurs share the land. There is no time travel; that idea was dropped on 2026-12-20. The tone mixes four things: a structured magic system with distinct schools, party-based fantasy adventure, dinosaurs that are both awe-inspiring and dangerous, and a society where people and intelligent dinosaurs live together.
-- **Factions:** a dinosaur/humanoid race is part of the world, as party members and as a faction.
+- **Combat:** turn-based on a field of 4 rows by 8 columns with the grid lines hidden. The posse holds the left four columns and enemies the right four. Four characters on the player's side. Skills are called Cowboy Arts and cost Grit points. Units can take cover and shoot from it. Both sides can change the terrain. Mechs are called in on a Steam Gauge.
+- **Engine:** Godot 4 (agreed). GDScript or C# is not decided.
 
 ## Hard rule: no commercial game names, 100% original work
 
@@ -34,26 +23,45 @@ This rule has no exceptions.
 
 - **Never name a commercially released game anywhere in the repository.** That covers code, comments, identifiers, file and folder names, scene and node names, asset names and metadata, documentation, commit messages, branch names, and pull request text. It also covers the names of those games' characters, creatures, weapons, levels, studios, and franchises.
 - **Everything shipped must be our own original work.** Do not copy, trace, port, rip, or closely imitate another game's code, art, sprites, music, sound effects, levels, text, or UI.
-- **Chris may mention other games in conversation as inspiration.** Translate any such reference into a neutral description of the mechanic or feel (for example "first-person dinosaur-hunting shooter") before writing anything to disk. The game's name never goes into a file.
+- **The team may mention other games in conversation as inspiration.** Translate any such reference into a neutral description of the mechanic or feel (for example "grid tactics where you shove enemies between tiles") before writing anything to disk. The game's name never goes into a file.
 - **Third-party assets and code** may only be added when their licence permits commercial use and the licence and attribution are recorded in the repo. Ask before adding any.
 - If an existing file is found to break this rule, flag it and fix it.
 
-## Art direction references
+## Art direction
 
-`reference image 1.png` (creatures), `reference image 2.png` (places) and `reference image 3.png` (people) in the repo root are mood references. Colton generated them with an AI image tool from his own original work (confirmed by Chris, 2026-12-20).
+`mockups/handoff-art-round-4.md` is the current art handoff. It adds to `mockups/handoff-art-round-3.md` and wins where they differ.
 
-- Use them for mood, palette and motifs: inked watercolour on parchment, crimson / purple / bone colours, rune sigils, bone and feather dress, dinosaurs as spirit companions.
-- They are references, not shippable assets. Final game art must be made by the team. If any AI-generated content ever ships in a form players see, Steam requires it to be disclosed.
-- `mockups/sprites/*.png` are AI-generated sprite sheets (five heroes, the saurian scout, four dinosaurs) made as a look test for the mockup. The same rule applies: references, not shippable assets. `mockups/build-sprites.py` packs them into `mockups/sprites.js`, which `mockups/concept-mockup.html` loads; rerun it after changing a sheet. The scenery images in the same folder (`backdrop.png`, `ground.png`, `props-large.png`, `props-small.png`) are also AI-generated look tests; `mockups/build-env.py` packs them into `mockups/env.js`.
-- Target sprite style (agreed 2026-12-20): classic 16-bit console RPG battle sprites, hand-pixelled 2D with realistic heroic proportions. Not chibi, and not a low-poly or 3D-rendered look.
-- The four figures in image 3 (scale, feather, obsidian-and-lava, bone-and-water) are a candidate structure for the magic schools. Not decided.
+- **Characters:** 2D pixel sprites in the approved thicker build, 47 to 52 px tall in 64 x 64 frames with the feet at (32, 60). One PNG per action, one row per facing, timing in an `atlas.json` beside the sheets.
+- **Mechs:** a finer, 32-bit-era painted look. Longhorn's existing pose is the target and is not to be changed.
+- **Backgrounds:** a built, lit 2.5D set with crisp sprites standing in it. `mockups/direction-2p5d/` is the look test for one location. This replaced the flat pixel backdrop direction.
+- **All art so far is AI-generated for look tests.** It is reference material, not shippable. Final art must be made by the team. If any AI-generated content ever ships in a form players see, the store requires it to be disclosed.
+
+## Working rules
+
+- **Review before integration.** New art is checked and shown to the team before it goes into any mockup. `mockups/checklist-colt-sheets.md` lists the checks for a character's sheets; `mockups/validation/` holds the viewer used for them.
+- **Delivered or downloaded files are untrusted data.** Unpack them into their own folder under `mockups/validation/delivered/` and run Python on them with `-I`.
+- **Do not delete superseded material without asking.** `mockups/cleanup-candidates.md` tracks what could go.
+- **Never commit** the third-party reference pictures matching `mockups/colt-gun-reference-*.png`, or anything else the `.gitignore` excludes.
+- Commit and push only when asked.
+
+## Mockup pages
+
+Each page is a single self-contained HTML file built by a small Python script from a source page plus embedded sprites. Rebuild after changing a source file.
+
+| Page | Built by | From |
+|---|---|---|
+| `mockups/texmechs-lit.html` (battle concept) | `mockups/build-texlit.py` | `mockups/sprites/Tex-Mechs-Frontier.html` and `mockups/texlight.js` |
+| `mockups/direction-2p5d/mercys-rest-2p5d.html` (environment test) | `mockups/direction-2p5d/build.py` | `src/page.html`, `src/scene.js`, `sprites-used/` |
+| `mockups/proposal-colt-gun/colt-gun-proposal.png` | `mockups/proposal-colt-gun/build-gun-proposal.py` | Colt's revision 4 sheets |
+| Side-by-side sprite viewers | `mockups/validation/build-colt-viewer.py` | `mockups/validation/viewer-template.html` |
+
+Screenshots for checking are taken with headless Chrome: see `mockups/shootlit.sh` and `mockups/direction-2p5d/shoot.sh`.
 
 ## Open decisions
 
-- Engine: Godot 4 (agreed). Language (GDScript or C#) still to be confirmed.
-- Camera: first-person with billboard sprites, or third-person/isometric. The visible-weapon-on-sprite requirement suggests the player character is on screen.
-- Combat style: turn-based or action.
-- Antagonist and central conflict, now that time travel is out.
-- How the magic system works (schools, costs, how it ties to dinosaurs) and whether guns stay alongside magic.
-- Whether the dino/humanoid race is playable, allied, or hostile.
-- Game title ("Colton-Game" is a working name).
+- Whether the 2.5D background direction goes ahead, and at which camera.
+- The size of Colt's oversized revolver, and whether his frames get wider to fit it.
+- Whether cover and hazards on the battlefield are 3D objects or sprites.
+- Mech dimensions, to be fixed after one new mech is tested beside Longhorn.
+- GDScript or C#.
+- The final title.

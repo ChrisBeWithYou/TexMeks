@@ -78,7 +78,7 @@ Left out on purpose:
 - **Third-party gun reference pictures** (another work's prop, a shop logo). Ask Chris for them if you need them; they must not be committed.
 - **A rejected animated sprite set** and its previews, which also used a real tractor brand as a folder name.
 - **Zip files** of folders that are already unpacked, and throwaway screenshots in `mockups/shots/`.
-- **The first concept** (the dinosaur fantasy RPG): `HANDOFF.md`, the six mood reference images and its mockup files stay on Chris's machine for now. `CLAUDE.md` still describes it.
+- **The earlier dinosaur RPG concept.** It was moved out of this project on 2026-12-22 and is archived on Chris's machine.
 - **The design document** (`Tex-Mechs-GDD.md`) is on Chris's machine. It names other games as influences, so those lines need rewording before it can go in.
 
 The shared battle-concept artifact is at https://claude.ai/artifact/C7MpUqW3bX7zuwiCbd1iaF. It shows the older version.
